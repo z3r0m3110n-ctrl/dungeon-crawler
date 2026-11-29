@@ -11,6 +11,7 @@ size = Vector2(122.5, 68)
 [node name="Scimitar" type="Area2D" unique_id=1954315363]
 script = ExtResource("1_whrwm")
 item = ExtResource("2_whrwm")
+pickup_range = 64.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129702706]
 scale = Vector2(2.5, 2.5)

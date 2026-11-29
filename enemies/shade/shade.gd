@@ -1,5 +1,5 @@
 class_name Shade extends CharacterBody2D
-# TODO: Make a proper state machine once everything is working
+# TODO: What belongs in a generic enemy script?
 # In WANDERING the shade will walk around the map, and occasionally idle. In CHASING the shade 
 # will, upon seeing the player, re-use the same walking speed for "danger", until it reaches the 
 # player and starts the ATTACKING phase upon reaching them, and claw the player until the player 
@@ -37,8 +37,9 @@ var limit_right : int = 0
 var limit_top : int = 0
 var limit_bottom : int = 0
 
-var hit_damage : int = 5 # how much damagae the sprite does when it hits the player
+var hit_damage : int = 5 # how much damage the sprite does when it hits the player
 
+var burn_time : float = 0.0
 
 var monster_sight = 400 #300 # This is how far the enemy will see the player.
 var the_prey_is_in_sight : bool = false
@@ -60,7 +61,7 @@ var player : Node2D
 
 
 func _ready() -> void:
-	health = randi_range(3,7) # set random amount of health
+	health = randi_range(7,10) # set random amount of health
 	$HitBox.Damaged.connect(TakeDamage)
 	animation_player.play("idle_down")
 	
@@ -70,7 +71,18 @@ func _ready() -> void:
 	# get the level map limits
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
 	
-func TakeDamage(damage : int) -> void:
+func TakeDamage(damage : int, _damageEffect : ItemData.WeaponEnchantmentType) -> void:
+	modulate = Color.WHITE
+	cpu_particles_2d.color = Color.WHITE
+	cpu_particles_2d.texture = load("res://Tile Maps/particles/blast-dark.png")
+	if _damageEffect == ItemData.WeaponEnchantmentType.FIRE:
+		print(name ," burning")
+		var tween = create_tween()
+		tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
+		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+		damage += 1
+		cpu_particles_2d.texture = load("res://Tile Maps/particles/blast.png")
+
 	health -= damage
 	print(name ," health: ", health)
 	
@@ -78,7 +90,6 @@ func TakeDamage(damage : int) -> void:
 	cpu_particles_2d.amount = 30 #50
 	cpu_particles_2d.scale_amount_min = 0.2
 	cpu_particles_2d.scale_amount_max = 1.0
-	#cpu_particles_2d.color = Color.FIREBRICK
 	cpu_particles_2d.gravity = Vector2.ZERO
 	cpu_particles_2d.one_shot = true
 	cpu_particles_2d.explosiveness = 1.0
@@ -94,9 +105,11 @@ func TakeDamage(damage : int) -> void:
 	cpu_particles_2d.damping_max = 0.0;
 	cpu_particles_2d.lifetime = 1.0
 	cpu_particles_2d.emitting = true
+
 	
 	if health <= 0:
 		queue_free() # he died
+
 
 func update_direction():
 	if current_state == ShadeState.WANDERING:
@@ -141,7 +154,6 @@ func _physics_process(_delta):
 			
 			attack() 
 			
-			# TODO: remove the danger and noise after collisiion with player
 			# play a hissing sound if the player is there
 			audio.stream = hiss_sound
 			audio.pitch_scale = randf_range (0.5, 1.5)

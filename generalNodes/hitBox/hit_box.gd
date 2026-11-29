@@ -1,8 +1,8 @@
 class_name HitBox extends Area2D
 
-signal Damaged(damage : int)
+signal Damaged(damage : int, _damage_effect : ItemData.WeaponEnchantmentType)
 
-func TakeDamage(damage : int) -> void:
+func TakeDamage(damage : int, _damage_effect : ItemData.WeaponEnchantmentType) -> void:
 	print("Take damage: ", damage) # amount of damage
-	Damaged.emit(damage)
+	Damaged.emit(damage, _damage_effect)
 	

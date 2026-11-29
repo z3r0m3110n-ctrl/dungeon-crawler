@@ -9,7 +9,7 @@ func _ready():
 	player.HealthChanged.connect(update)
 	
 	
-func update():
+func update() -> void:
 	value = round((player.health* 100) / player.max_health)
 	# show the dripping blood effect
 	bar_blood.one_shot = true

@@ -16,7 +16,7 @@ func _ready() -> void:
 	static_body.mouse_entered.connect(_on_mouse_entered)
 	static_body.mouse_exited.connect(_on_mouse_exited)
 
-func TakeDamage(_damage : int) -> void:
+func TakeDamage(_damage : int, _damage_effect : ItemData.WeaponEnchantmentType) -> void:
 	sprite.texture = load("res://props/sprites/barrel-broken.png")
 	audio.stream = barrelbreak
 	audio.play() 

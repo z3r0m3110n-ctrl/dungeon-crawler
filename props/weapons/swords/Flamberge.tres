@@ -21,4 +21,5 @@ type = 0
 equip_slot = 1
 max_stack = 0
 damage = 4
+weapon_enchantment = 1
 metadata/_custom_type_script = "uid://jcmflwpps5kr"

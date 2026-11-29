@@ -75,17 +75,6 @@ func _find_equip_slot(item: ItemData) -> int:
 				first_match = i
 	return first_match 
 	
-#func move(from_kind: Kind, from_i: int, to_kind: Kind, to_i: int) -> void:
-	#if from_kind == to_kind and from_i == to_i:
-		#return
-	#var a := _get_stack(from_kind, from_i)
-	#var b := _get_stack(to_kind, to_i)
-	#if a == null:
-		#return
-	## validate both directions, since an occupied target means a swap
-	#if not _accepts(to_kind, to_i, a) or not _accepts(from_kind, from_i, b):
-		#return
-
 func _accepts(kind: Kind, i: int, s: ItemStack) -> bool:
 	if s == null or kind == Kind.INVENTORY:
 		return true

@@ -19,6 +19,32 @@ enum EquipSlot {
 	HEAD,
 }
 
+enum WeaponEnchantmentType {
+	NONE,
+	FIRE,
+	ABSORBLIFE,
+	ICE,
+	POISON,
+	CULLING, #instanly kills monsters below level xx
+	LIGHTNING,
+	HOLY,
+	ECLIPSE
+}
+
+enum ArmorEnchantmentType {
+	NONE,
+	THORNS, # when damage is dealt to the player, xx% is reflected back to enemies
+	FIRERES,
+	ICERES,
+	LIGHTNINGRES,
+	HOLYRES,
+	ECLIPSERES,
+	POISONRES,
+	SPEED,
+	MOREHEALTH,
+	IRONFIST, # unarmed strikes from the player deal more damage
+	STEALTH, # monsters have xx% chance of detecting player
+}
 
 # This is the general information for the item
 @export_multiline var description := ""
@@ -34,6 +60,10 @@ enum EquipSlot {
 # WeaponStats
 @export_group("Weapon")
 @export var damage := 0
+@export var weapon_enchantment : WeaponEnchantmentType = WeaponEnchantmentType.NONE
 
+
+# Armor Stats
 @export_group("Armor")
 @export var protection := 0
+@export var armor_enchantment : ArmorEnchantmentType = ArmorEnchantmentType.NONE

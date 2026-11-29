@@ -1,8 +1,12 @@
 class_name HurtBox extends Area2D
 # Area controls the damage that the player does
 
+# Define default weapon stats. This is used if no weapon is equipped
 const DEFAULT_DAMAGE : int = 1
+const DEFAULT_DAMAGE_EFFECT : ItemData.WeaponEnchantmentType = ItemData.WeaponEnchantmentType.NONE
+
 @export var damage : int = 0
+@export var damageEffect : ItemData.WeaponEnchantmentType = ItemData.WeaponEnchantmentType.NONE
 
 #var max_damage : int = 3
 
@@ -16,7 +20,7 @@ func _ready() -> void:
 func AreaEntered(a : Area2D) -> void:
 	if a is HitBox:
 		print("Weapon damage: ", damage)
-		a.TakeDamage(damage)
+		a.TakeDamage(damage, damageEffect)
 
 func SetDamage(d : int) -> void:
 	damage = d
@@ -24,12 +28,18 @@ func SetDamage(d : int) -> void:
 
 func SetBonusDamage(d : int) -> void:
 	damage += d
-	#clampi(damage, 0, max_damage)
+
+
+func SetDamageEffect(enchant : ItemData.WeaponEnchantmentType) -> void:
+	damageEffect = enchant
+		
 
 func NewWeapon():
 	print("New weapon detected")
 	var weapon = Inventory.get_weapon()
 	if weapon:
 		SetDamage(weapon.damage)
+		SetDamageEffect(weapon.weapon_enchantment)
 	else:
 		SetDamage(DEFAULT_DAMAGE)
+		SetDamageEffect(DEFAULT_DAMAGE_EFFECT)

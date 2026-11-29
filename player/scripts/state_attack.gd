@@ -59,7 +59,6 @@ func HandleInput( _event: InputEvent ) -> State:
 			return block
 		else:
 			return idle
-			print ("Block cooldown")
 	return null
 
 func EndAttack(_newAnimName : String) -> void:

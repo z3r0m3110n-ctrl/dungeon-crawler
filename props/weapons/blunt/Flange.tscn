@@ -32,6 +32,7 @@ size = Vector2(93, 38)
 [node name="Flange" type="Area2D" unique_id=1954315363]
 script = ExtResource("1_s4vqf")
 item = SubResource("Resource_ktkpk")
+pickup_range = 64.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129702706]
 scale = Vector2(2.5, 2.5)

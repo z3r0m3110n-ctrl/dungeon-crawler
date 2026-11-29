@@ -28,8 +28,10 @@ func refresh():
 		
 		if stack.quantity > 1: #don't display number if only one of them
 			quantity_label.text = str(stack.quantity)
-		
-		tooltip_text = "%s\n%s" % [stack.item.display_name, stack.item.description] 
+		if stack.item.armor_enchantment == stack.item.ArmorEnchantmentType.NONE and stack.item.weapon_enchantment == stack.item.WeaponEnchantmentType.NONE:
+			tooltip_text = "%s\n%s" % [stack.item.display_name, stack.item.description] 
+		else:
+			tooltip_text = "Enchanted %s\n%s" % [stack.item.display_name, stack.item.description] 
 			
 
 func _get_drag_data(_at: Vector2) -> Variant:

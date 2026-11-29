@@ -120,7 +120,7 @@ func GetHurt(damage : int) -> void:
 			damage = 0 # damage is blocked
 			print("Damage blocked")
 		else:
-			damage = damage * (100 - protection) / 100
+			damage = roundi(damage * (100 - protection) / 100.0)
 		health  -= damage
 	health = clampi(health, 0, 100)
 	
