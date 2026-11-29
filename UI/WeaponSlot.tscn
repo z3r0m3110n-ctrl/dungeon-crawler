@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cx05hhuritl1t" path="res://UI/inventory_slot.gd" id="1_e68ne"]
 
 [node name="WeaponSlot" type="Panel" unique_id=835580157]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(75, 110)
 offset_right = 81.0
 offset_bottom = 114.0
 script = ExtResource("1_e68ne")
@@ -12,9 +12,12 @@ script = ExtResource("1_e68ne")
 layout_mode = 0
 offset_right = 79.0
 offset_bottom = 114.0
+expand_mode = 2
+stretch_mode = 5
 flip_h = true
 
 [node name="QuantityLabel" type="Label" parent="." unique_id=1613899181]
+visible = false
 layout_mode = 0
 offset_left = 57.0
 offset_top = 90.0

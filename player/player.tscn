@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://v6864hvni645" path="res://player/sprites/Run.png" id="2_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://ctqebaxkegtr3" path="res://player/sprites/Melee.png" id="3_boad6"]
 [ext_resource type="Script" uid="uid://p5urdbgjnwlu" path="res://player/scripts/player_state_machine.gd" id="3_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://cg5o3qoudg3r2" path="res://player/sprites/ShieldBlockStart.png" id="4_32hag"]
 [ext_resource type="Texture2D" uid="uid://dx8yke8c8t4dp" path="res://player/sprites/SlideStart.png" id="4_kb6p2"]
 [ext_resource type="Texture2D" uid="uid://bviin36fvio3y" path="res://player/sprites/Idle.png" id="4_rgyib"]
 [ext_resource type="Script" uid="uid://68c78345eqbd" path="res://player/scripts/state_idle.gd" id="4_yw30f"]
@@ -14,6 +15,7 @@
 [ext_resource type="Script" uid="uid://2bw0b6cgxl6r" path="res://player/scripts/playerInteractionsHost.gd" id="10_2ieo8"]
 [ext_resource type="Script" uid="uid://2vurrbppgyix" path="res://generalNodes/hurtBox/hurt_box.gd" id="10_8t03j"]
 [ext_resource type="Script" uid="uid://d27imcddjrt12" path="res://player/scripts/player_camera.gd" id="12_ebec5"]
+[ext_resource type="Script" uid="uid://1sycdcq4n32o" path="res://player/scripts/state_block.gd" id="13_tqiix"]
 [ext_resource type="Texture2D" uid="uid://dj63pxyho0aju" path="res://props/sprites/blood-drop.png" id="13_yllr7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d7q6v"]
@@ -128,6 +130,90 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [ExtResource("3_boad6")]
+}
+
+[sub_resource type="Animation" id="Animation_tqiix"]
+resource_name = "block_down"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [30, 31, 33, 35, 37, 39, 41, 43, 44]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("4_32hag")]
+}
+
+[sub_resource type="Animation" id="Animation_e7oew"]
+resource_name = "block_side"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 3, 5, 7, 9, 11, 13, 14]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("4_32hag")]
+}
+
+[sub_resource type="Animation" id="Animation_c35mf"]
+resource_name = "block_up"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [90, 91, 93, 95, 97, 99, 101, 103, 104]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [ExtResource("4_32hag")]
 }
 
 [sub_resource type="Animation" id="Animation_wodsf"]
@@ -393,6 +479,9 @@ _data = {
 &"attack_down": SubResource("Animation_g6k8r"),
 &"attack_side": SubResource("Animation_boad6"),
 &"attack_up": SubResource("Animation_rgyib"),
+&"block_down": SubResource("Animation_tqiix"),
+&"block_side": SubResource("Animation_e7oew"),
+&"block_up": SubResource("Animation_c35mf"),
 &"die_down": SubResource("Animation_wodsf"),
 &"die_side": SubResource("Animation_32hag"),
 &"die_up": SubResource("Animation_kb6p2"),
@@ -442,6 +531,9 @@ script = ExtResource("5_qjkh3")
 script = ExtResource("8_rgyib")
 attack_sound = ExtResource("9_hg6s5")
 
+[node name="Block" type="Node" parent="StateMachine" unique_id=1350991929]
+script = ExtResource("13_tqiix")
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1867881815]
 max_polyphony = 4
 
@@ -469,3 +561,9 @@ script = ExtResource("12_ebec5")
 position = Vector2(1, 0)
 emitting = false
 texture = ExtResource("13_yllr7")
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=1085773701]
+wait_time = 60.0
+one_shot = true
+
+[connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]

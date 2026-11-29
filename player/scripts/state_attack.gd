@@ -8,6 +8,7 @@ var attacking : bool = false
 @onready var walk : State = $"../Walk"
 @onready var idle: State = $"../Idle"
 @onready var die: State = $"../Die"
+@onready var block: State = $"../Block"
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 @onready var audio: AudioStreamPlayer2D = $"../../AudioStreamPlayer2D"
 @onready var hurt_box: HurtBox = $"../../Interactions/HurtBox"
@@ -15,9 +16,6 @@ var attacking : bool = false
 
 ## What happens when the player enters this State?
 func Enter() -> void:
-	#if player.health <= 0: 
-		#return
-	
 	player.UpdateAnimation("attack")
 	animation_player.animation_finished.connect(EndAttack)
 	
@@ -56,6 +54,12 @@ func Process( _delta : float ) -> State:
 	return null
 	
 func HandleInput( _event: InputEvent ) -> State:
+	if _event.is_action_pressed("block"):
+		if player.can_block:
+			return block
+		else:
+			return idle
+			print ("Block cooldown")
 	return null
 
 func EndAttack(_newAnimName : String) -> void:

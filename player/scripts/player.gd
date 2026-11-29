@@ -8,6 +8,10 @@ var direction : Vector2 = Vector2.ZERO
 var health : int = 100
 var protection: int = 0
 
+# Miscellaneous
+var can_block : bool = true
+
+
 # Screen limits
 var limit_left : int = 0
 var limit_right : int = 0
@@ -21,6 +25,7 @@ var limit_bottom : int = 0
 @export var maxhealth : int = 100
 @onready var particles: CPUParticles2D = $CPUParticles2D
 @onready var hurt_box: HurtBox = $Interactions/HurtBox
+@onready var cooldown_timer: Timer = $CooldownTimer
 
 signal DirectionChanged(new_direction : Vector2)
 signal HealthChanged()
@@ -111,7 +116,11 @@ func GetHurt(damage : int) -> void:
 	if damage < 0: 
 		health  -= damage
 	else:
-		damage = damage * (100 - protection) / 100
+		if state_machine.current_state.name == "Block":
+			damage = 0 # damage is blocked
+			print("Damage blocked")
+		else:
+			damage = damage * (100 - protection) / 100
 		health  -= damage
 	health = clampi(health, 0, 100)
 	
@@ -140,3 +149,7 @@ func NewArmor():
 	
 func SetProtection(p : int) -> void:
 	protection = p
+
+func _on_cooldown_timer_timeout():
+	can_block = true
+	print("block cooldown timer over")

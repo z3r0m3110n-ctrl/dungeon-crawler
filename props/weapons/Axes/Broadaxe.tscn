@@ -16,7 +16,7 @@ damage = 4
 metadata/_custom_type_script = "uid://jcmflwpps5kr"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw8p"]
-size = Vector2(122.5, 68)
+size = Vector2(128.25, 40)
 
 [node name="Broadaxe" type="Area2D" unique_id=1954315363]
 script = ExtResource("1_vjwu2")
@@ -27,15 +27,14 @@ scale = Vector2(2.5, 2.5)
 texture = ExtResource("4_rfa1g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253261782]
-position = Vector2(-1, 22)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_sfw8p")
 
 [node name="Label" type="Label" parent="." unique_id=1924912062]
-visible = false
 offset_left = -55.0
-offset_top = -37.0
+offset_top = -44.0
 offset_right = 51.0
-offset_bottom = -14.0
+offset_bottom = -21.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47058824)
 text = "Broadaxe"
 horizontal_alignment = 1
