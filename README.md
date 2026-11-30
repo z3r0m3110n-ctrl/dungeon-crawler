@@ -25,7 +25,9 @@ Note: This is an early prototype. Some features are still under development
 |---|---|
 | Arrow Keys | Move the player |
 | Z | Attack |
+| B | Block with the shield|
 | I | Opens/closes the inventory |
+| Mouse | Hover over objects to see their names; click items in the world to pick them up; drag items in the inventory to equip them |
 
 
 ### Releases
@@ -34,7 +36,7 @@ Note: This is an early prototype. Some features are still under development
 - [An New Enemy: The Shade](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.3.0): Introduced the first enemy, the Shade, featuring custom-designed sprites, idle and walking animations, and basic AI. The Shade can wander around the environment, detect and chase the player, and switch between wandering, chasing, and attacking states. Added enemy health, hit particle effects, and new sound effects, including a hissing sound when the Shade encounters the player. Also added a sound effect for destroying barrels.
 - [Survival & World Expansion Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.4.0): The player has lost its immortality with the implementation of a health system, including a health bar with custom animation effects, damage incurred from enemies, and death animation features. The world has been expanded with a forest environment, improved terrain and collision detection.
 - [Survival & World Expansion Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.5.0): Introduced health potions and damage-boosting power-ups, which can randomly drop from destructible barrels. Added new collectible weapons, including a glaive, alongside the short sword. Introduced a new inventory system, allowing players to collect items by clicking on them in the environment and open their inventory using the I key.
-  
+- [Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.6.0): Added weapon stats that change the damage you deal, new weapons, and an armor system that reduces incoming damage by a percentage. The player can now block with the shield using the B key, with a cooldown to keep blocking balanced. Introduced the first magical enchantment, fire, which adds extra damage and burning particle effects. Item tooltips now show damage and enchantments, with enchanted items having unique names.
 
 <img width="860" height="428" alt="Screenshot 2026-11-22 191522" src="https://github.com/user-attachments/assets/1e817252-d1e6-490b-ac40-7e4649ac465e" />
 
@@ -43,8 +45,10 @@ Note: This is an early prototype. Some features are still under development
 
 The current version includes:
 - Player movement and idle/walking animations.
+- Shield blocking (B key) with a cooldown.
 - Basic combat and attack detection.
-- The Shade enemy with wandering, chasing, and attacking AI states.
+- A player state machine, including idle, walking, attacking, blocking, and death states.
+- The Shade enemy with wandering, chasing, and attacking AI behavior.
 - Enemy detection and pursuit behavior.
 - Variable enemy health.
 - Enemy hit particle effects.
@@ -59,6 +63,11 @@ The current version includes:
 - Interactive item labels displayed when hovering over objects.
 - An inventory system that opens and closes using the I key.
 - Item collection through clicking on objects in the environment.
+- Multiple weapons, each with its own name, look, and damage stats.
+- Equippable weapons and armor, with dedicated equipment slots in the inventory.
+- An armor system that reduces the damage the player takes.
+- Item enchantments, starting with the fire weapon enchantment.
+- Inventory tooltips showing item damage, enchantments, and enchantment-based item names.
 
 Please see the release notes for more details.
 
