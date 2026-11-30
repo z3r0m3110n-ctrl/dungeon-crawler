@@ -18,7 +18,7 @@ func setup_equipment(layout: Array[ItemData.EquipSlot]) -> void:
 	equipment.clear()
 	equipment.resize(layout.size())
 	
-func add_item(item: ItemData, quantity : int = 1):
+func add_item(item: ItemData, quantity : int = 1) -> void:
 	# for now, just add the item to a new slot
 	for i in INV_SIZE:
 		if quantity == 0: 

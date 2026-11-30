@@ -5,15 +5,6 @@
 
 [resource]
 script = ExtResource("2_4qnc8")
-description = "Protection: 
-Blade: 5
-Blunt: 0
-Flame: 0
-Frost: 0
-Lightning: 0
-Poison: 0
-Holy: 0
-Eclipse: 0"
 id = "Leather_Armor"
 display_name = "Leather Armor"
 icon = ExtResource("1_wbp0a")

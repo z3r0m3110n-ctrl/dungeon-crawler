@@ -12177,14 +12177,12 @@ position = Vector2(-29, 432)
 
 [node name="Mace" parent="." unique_id=1893875521 instance=ExtResource("19_5m40n")]
 position = Vector2(534, 485)
-description = ""
 
 [node name="Hammer" parent="." unique_id=1671342399 instance=ExtResource("20_jufm4")]
 position = Vector2(304, 363)
 
 [node name="Flange" parent="." unique_id=1979548183 instance=ExtResource("21_ymgag")]
 position = Vector2(654, 388)
-description = ""
 
 [node name="Broadaxe" parent="." unique_id=736794710 instance=ExtResource("22_ymgag")]
 position = Vector2(819, 521)
