@@ -31,6 +31,7 @@ position = Vector2(3, 6)
 shape = SubResource("RectangleShape2D_sfw8p")
 
 [node name="Label" type="Label" parent="." unique_id=1924912062]
+visible = false
 offset_left = -52.0
 offset_top = -40.0
 offset_right = 54.0

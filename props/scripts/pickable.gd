@@ -28,7 +28,8 @@ func _apply_item() -> void:
 			push_warning("PickableItem '%s' has no item assigned" % name)
 		return
 	sprite.texture = item.icon
-	label.text = item.display_name if qty <= 1 else "%s x%d" % [item.display_name, qty]
+	#label.text = item.display_name if qty <= 1 else "%s x%d" % [item.display_name, qty]
+	label.text = item.CreateShortName()
 
 func _input_event(viewport: Viewport, event: InputEvent, _shape: int) -> void:
 	#print("clicked: ", name, "item: ", item)

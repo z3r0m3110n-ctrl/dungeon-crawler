@@ -67,3 +67,81 @@ enum ArmorEnchantmentType {
 @export_group("Armor")
 @export var protection := 0
 @export var armor_enchantment : ArmorEnchantmentType = ArmorEnchantmentType.NONE
+
+func CreateTooltip() -> String:
+	var st : String = "%s" % [display_name]
+	if type == ItemType.WEAPON:
+		if weapon_enchantment == WeaponEnchantmentType.NONE:
+			st = "%s\nDamage: %s" % [display_name, damage]
+		else:
+			match weapon_enchantment:
+				WeaponEnchantmentType.FIRE:
+					st = "Flaming %s\nDamage: %s" % [display_name, damage]
+					st += "\nFire Damage: 1"
+				WeaponEnchantmentType.ABSORBLIFE:
+					st = "%s of Vampirism\nDamage: %s" % [display_name, damage]
+					st += "\nAbsorbs life from enemy"
+				WeaponEnchantmentType.ICE:
+					st = "Freezing %s\nDamage: %s" % [display_name, damage]
+					st += "\nFrost Damage: 1"
+				WeaponEnchantmentType.POISON:
+					st = "Poisonous %s\nDamage: %s" % [display_name, damage]
+					st += "\nPoison Damage: 1" # TODO: lingering effect
+				WeaponEnchantmentType.CULLING:
+					st = "Reaper's %s\nDamage: %s" % [display_name, damage]
+					st += "\nInstantly kills monsters below level 3" # TODO: confirm level
+				WeaponEnchantmentType.LIGHTNING:
+					st = "Shocking %s\nDamage: %s" % [display_name, damage]
+					st += "\nLightning Damage: 1"
+				WeaponEnchantmentType.HOLY:
+					st = "Blessed %s\nDamage: %s" % [display_name, damage]
+					st += "\nHoly Damage: 1" 
+				WeaponEnchantmentType.ECLIPSE:
+					st = "Devil's %s\nDamage: %s" % [display_name, damage]
+					st += "\nEclipse Damage: 1" 
+
+	elif type == ItemType.ARMOR:
+		if armor_enchantment == ArmorEnchantmentType.NONE:
+			st = "%s\nProtection: %s" % [display_name, protection]
+		else:
+			match armor_enchantment:
+				ArmorEnchantmentType.THORNS:
+					st = "Thorny %s\nProtection: %s" % [display_name, protection]
+					st += "\n25% damage reflected back to enemies"
+				ArmorEnchantmentType.FIRERES:
+					st = "Crimson %s\nProtection: %s" % [display_name, protection]
+					st += "\nFire protection"
+				ArmorEnchantmentType.ICERES:
+					st = "Insulating %s\nProtection: %s" % [display_name, protection]
+					st += "\nIce protection"
+				ArmorEnchantmentType.LIGHTNINGRES:
+					st = "Rubber-Sealed %s\nProtection: %s" % [display_name, protection]
+					st += "\nLightning protection"
+				ArmorEnchantmentType.HOLYRES:
+					st = "Blasphemous %s\nProtection: %s" % [display_name, protection]
+					st += "\nHoly protection"
+				ArmorEnchantmentType.ECLIPSERES:
+					st = "%s of Prayers\nProtection: %s" % [display_name, protection]
+					st += "\nEclipse protection"
+				ArmorEnchantmentType.POISONRES:
+					st = "Apothcary's %s\nProtection: %s" % [display_name, protection]
+					st += "\nPoison protection"
+				ArmorEnchantmentType.SPEED:
+					st = "Winged %s\nProtection: %s" % [display_name, protection]
+					st += "\nPlayer can move faster"
+				ArmorEnchantmentType.MOREHEALTH:
+					st = "Reptilitan %s\nProtection: %s" % [display_name, protection]
+					st += "\nPlayer has more health"
+				ArmorEnchantmentType.IRONFIST:
+					st = "%s of the Brawler\nProtection: %s" % [display_name, protection]
+					st += "\nPlayer deals more unarmed damage"
+				ArmorEnchantmentType.STEALTH:
+					st = "%s of the Knave\nProtection: %s" % [display_name, protection]
+					st += "\nPlayer has a 25% chance to be undetected by enemies"
+	else:
+		st += "\n%s" % [description] 
+	return st
+	
+func CreateShortName() -> String:
+	var long_name : String = CreateTooltip()
+	return long_name.split("\n")[0]
