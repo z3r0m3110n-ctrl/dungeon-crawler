@@ -20,12 +20,11 @@ texture = ExtResource("3_ae81q")
 position = Vector2(-1, 22)
 shape = SubResource("RectangleShape2D_sfw8p")
 
-[node name="Label" type="Label" parent="." unique_id=1924912062]
-visible = false
-offset_left = -55.0
-offset_top = -37.0
-offset_right = 51.0
-offset_bottom = -14.0
+[node name="Label" type="Label" parent="." unique_id=151312144]
+offset_left = -53.0
+offset_top = -42.0
+offset_right = 53.0
+offset_bottom = -18.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47058824)
 text = "Glaive"
 horizontal_alignment = 1

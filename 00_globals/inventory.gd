@@ -3,6 +3,7 @@ extends Node
 signal inventory_changed
 signal weapon_changed
 signal armor_changed
+signal inventory_full(item: ItemData)
 
 enum Kind { INVENTORY, EQUIPMENT }
 const INV_SIZE := 24
@@ -18,7 +19,7 @@ func setup_equipment(layout: Array[ItemData.EquipSlot]) -> void:
 	equipment.clear()
 	equipment.resize(layout.size())
 	
-func add_item(item: ItemData, quantity : int = 1) -> void:
+func add_item(item: ItemData, quantity : int = 1) -> int:
 	# for now, just add the item to a new slot
 	for i in INV_SIZE:
 		if quantity == 0: 
@@ -26,7 +27,10 @@ func add_item(item: ItemData, quantity : int = 1) -> void:
 		if slots[i] == null:
 			slots[i] = ItemStack.new(item, quantity)
 			quantity -= 1
+	if quantity > 0: # the inventory is full
+		inventory_full.emit(item)
 	inventory_changed.emit()
+	return quantity
 
 	#print("add_item: ", item.display_name if item else "NULL")
 	#for i in INV_SIZE:

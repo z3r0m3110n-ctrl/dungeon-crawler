@@ -41,7 +41,8 @@ func _input_event(viewport: Viewport, event: InputEvent, _shape: int) -> void:
 		var player := Inventory.get_player()
 		if player and global_position.distance_to(player.global_position) > pickup_range:
 			return                               # TODO: a "too far" message?
-		Inventory.add_item(item, qty)      # TODO: Check if full
-		queue_free()                
+		qty = Inventory.add_item(item, qty)      
+		if qty == 0:
+			queue_free()          
 		viewport.set_input_as_handled()   
 		

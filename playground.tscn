@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://chs8mdjfmtr1a" path="res://Tile Maps/levelTileMap.gd" id="9_h1jm5"]
 [ext_resource type="PackedScene" uid="uid://dccjatunu6f8e" path="res://UI/GameOver.tscn" id="10_h1jm5"]
 [ext_resource type="Texture2D" uid="uid://dsa1rhav8jx4j" path="res://Tile Maps/Sprites/forest.png" id="10_pio1y"]
+[ext_resource type="Script" uid="uid://pji1tfsodtfi" path="res://UI/bottom_ui.gd" id="12_2yo0f"]
+[ext_resource type="Texture2D" uid="uid://dorf4kllu2u6h" path="res://Tile Maps/Sprites/system-background.png" id="12_vnugj"]
 [ext_resource type="PackedScene" uid="uid://cd53dgcrgpcqy" path="res://UI/InventoryUI.tscn" id="14_f7pug"]
 [ext_resource type="PackedScene" uid="uid://q5fsl8ims4f7" path="res://props/HealthPotion/HealthPotion.tscn" id="16_dk0co"]
 [ext_resource type="PackedScene" uid="uid://051bq0f5ijrr" path="res://props/weapons/spears/glaive.tscn" id="16_pactg"]
@@ -12148,6 +12150,40 @@ offset_bottom = 54.0
 theme = SubResource("Theme_4bqqs")
 color = Color(0.8912906, 4.1873755e-06, 8.663535e-07, 1)
 
+[node name="BottomUI" type="Control" parent="HUD" unique_id=1286409709]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_2yo0f")
+
+[node name="SystemMessage" type="RichTextLabel" parent="HUD/BottomUI" unique_id=741440488]
+z_index = 1
+layout_mode = 0
+offset_left = 110.0
+offset_top = 572.0
+offset_right = 1061.0
+offset_bottom = 638.0
+theme_override_colors/font_selected_color = Color(1, 1, 1, 0.9764706)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/normal_font = ExtResource("6_v7dth")
+theme_override_fonts/italics_font = ExtResource("6_v7dth")
+theme_override_font_sizes/normal_font_size = 26
+text = "Testing message"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+
+[node name="TextureRect" type="TextureRect" parent="HUD/BottomUI" unique_id=233889972]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 563.0
+offset_right = 1081.0
+offset_bottom = 641.0
+texture = ExtResource("12_vnugj")
+expand_mode = 1
+
 [node name="Environment" type="Node2D" parent="." unique_id=2069779382]
 
 [node name="Grass" type="TileMapLayer" parent="Environment" unique_id=608917775]
@@ -12185,4 +12221,79 @@ position = Vector2(1379.6951, 595.81445)
 position = Vector2(689, 566)
 
 [node name="Glaive" parent="." unique_id=26116391 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive2" parent="." unique_id=919611222 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive3" parent="." unique_id=140218479 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive4" parent="." unique_id=1861421626 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive5" parent="." unique_id=1657087708 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive6" parent="." unique_id=1377807126 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive7" parent="." unique_id=1695110611 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive8" parent="." unique_id=63416482 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive9" parent="." unique_id=1709880232 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive10" parent="." unique_id=646046613 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive11" parent="." unique_id=1466286952 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive12" parent="." unique_id=1455323919 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive13" parent="." unique_id=1427944015 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive14" parent="." unique_id=231186753 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive15" parent="." unique_id=956920972 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive16" parent="." unique_id=1348385191 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive17" parent="." unique_id=1147760373 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive18" parent="." unique_id=217507012 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive19" parent="." unique_id=670648999 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive20" parent="." unique_id=1397552698 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive21" parent="." unique_id=646593466 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive22" parent="." unique_id=1077796467 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive23" parent="." unique_id=668568476 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive24" parent="." unique_id=873552287 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive25" parent="." unique_id=1390504433 instance=ExtResource("16_pactg")]
+position = Vector2(968.8462, 125.05008)
+
+[node name="Glaive26" parent="." unique_id=1604269953 instance=ExtResource("16_pactg")]
 position = Vector2(968.8462, 125.05008)
