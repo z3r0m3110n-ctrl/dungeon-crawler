@@ -51,6 +51,7 @@ enum ArmorEnchantmentType {
 @export var id : String # the item id
 @export var display_name : String # the display name
 @export var icon : Texture2D
+@export_file("*.tscn") var scene : String # the scene for this item
 @export var type : ItemType = ItemType.GENERAL
 @export var equip_slot: EquipSlot = EquipSlot.NONE
 

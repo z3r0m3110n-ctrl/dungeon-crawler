@@ -8,6 +8,7 @@ script = ExtResource("2_lqi8k")
 id = "Flange"
 display_name = "Flange"
 icon = ExtResource("1_i3j7j")
+scene = "uid://c142gg7koeytp"
 type = 0
 equip_slot = 1
 damage = 6

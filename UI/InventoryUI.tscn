@@ -62,7 +62,6 @@ offset_left = 377.0
 offset_top = 110.389984
 offset_right = 483.0
 offset_bottom = 266.0
-index = null
 equip_slot = 1
 kind = 1
 
@@ -83,144 +82,95 @@ columns = 8
 
 [node name="InventorySlot0" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1320506752 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
-index = null
-equip_slot = null
-kind = null
 
 [node name="InventorySlot1" parent="InventoryPanel/MainLayout/GridContainer" unique_id=2049005773 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 1
-equip_slot = null
-kind = null
 
 [node name="InventorySlot2" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1528858494 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 2
-equip_slot = null
-kind = null
 
 [node name="InventorySlot3" parent="InventoryPanel/MainLayout/GridContainer" unique_id=350792822 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 3
-equip_slot = null
-kind = null
 
 [node name="InventorySlot4" parent="InventoryPanel/MainLayout/GridContainer" unique_id=45198489 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 4
-equip_slot = null
-kind = null
 
 [node name="InventorySlot5" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1131169962 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 5
-equip_slot = null
-kind = null
 
 [node name="InventorySlot6" parent="InventoryPanel/MainLayout/GridContainer" unique_id=519771802 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 6
-equip_slot = null
-kind = null
 
 [node name="InventorySlot7" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1122319353 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 7
-equip_slot = null
-kind = null
 
 [node name="InventorySlot8" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1262372407 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 8
-equip_slot = null
-kind = null
 
 [node name="InventorySlot9" parent="InventoryPanel/MainLayout/GridContainer" unique_id=583648438 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 9
-equip_slot = null
-kind = null
 
 [node name="InventorySlot10" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1858341664 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 10
-equip_slot = null
-kind = null
 
 [node name="InventorySlot11" parent="InventoryPanel/MainLayout/GridContainer" unique_id=310551738 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 11
-equip_slot = null
-kind = null
 
 [node name="InventorySlot12" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1980547452 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 11
-equip_slot = null
-kind = null
 
 [node name="InventorySlot13" parent="InventoryPanel/MainLayout/GridContainer" unique_id=2088083290 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 13
-equip_slot = null
-kind = null
 
 [node name="InventorySlot14" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1609151787 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 14
-equip_slot = null
-kind = null
 
 [node name="InventorySlot15" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1370332504 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 15
-equip_slot = null
-kind = null
 
 [node name="InventorySlot16" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1800832988 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 16
-equip_slot = null
-kind = null
 
 [node name="InventorySlot17" parent="InventoryPanel/MainLayout/GridContainer" unique_id=437981024 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 17
-equip_slot = null
-kind = null
 
 [node name="InventorySlot18" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1124367967 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 18
-equip_slot = null
-kind = null
 
 [node name="InventorySlot19" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1042416940 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 19
-equip_slot = null
-kind = null
 
 [node name="InventorySlot20" parent="InventoryPanel/MainLayout/GridContainer" unique_id=408800920 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 20
-equip_slot = null
-kind = null
 
 [node name="InventorySlot21" parent="InventoryPanel/MainLayout/GridContainer" unique_id=672737031 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 21
-equip_slot = null
-kind = null
 
 [node name="InventorySlot22" parent="InventoryPanel/MainLayout/GridContainer" unique_id=1732333556 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 22
-equip_slot = null
-kind = null
 
 [node name="InventorySlot23" parent="InventoryPanel/MainLayout/GridContainer" unique_id=355901582 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 23
-equip_slot = null
-kind = null

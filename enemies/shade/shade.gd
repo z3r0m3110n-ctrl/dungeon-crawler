@@ -108,6 +108,9 @@ func TakeDamage(damage : int, _damageEffect : ItemData.WeaponEnchantmentType) ->
 
 	
 	if health <= 0:
+		var tween : Tween = create_tween()
+		tween.tween_property(self, "modulate:a", 0.0, 1.0) #fade out
+		await tween.finished
 		queue_free() # he died
 
 

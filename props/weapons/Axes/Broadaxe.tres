@@ -8,6 +8,7 @@ script = ExtResource("2_evwrs")
 id = "Broadaxe"
 display_name = "Broadaxe"
 icon = ExtResource("1_114le")
+scene = "uid://c7aaqledmgk6q"
 type = 0
 equip_slot = 1
 damage = 4

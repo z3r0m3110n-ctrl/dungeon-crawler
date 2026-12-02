@@ -10,8 +10,10 @@ extends Area2D
 @export var qty := 1
 @export var pickup_range := 50.0
 @export_multiline var description := ""
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var label: Label = $Label
+
 
 func _ready() -> void:
 	_apply_item()

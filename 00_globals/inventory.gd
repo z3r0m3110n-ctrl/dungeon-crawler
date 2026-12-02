@@ -3,6 +3,7 @@ extends Node
 signal inventory_changed
 signal weapon_changed
 signal armor_changed
+signal item_dropped
 signal inventory_full(item: ItemData)
 
 enum Kind { INVENTORY, EQUIPMENT }
@@ -13,6 +14,7 @@ var equipment: Array = []
 
 func _ready() -> void:
 	slots.resize(INV_SIZE)
+	
 
 func setup_equipment(layout: Array[ItemData.EquipSlot]) -> void:
 	equip_layout = layout
@@ -89,11 +91,6 @@ func _accepts(kind: Kind, i: int, s: ItemStack) -> bool:
 func move(from_kind: Kind, from_i: int, to_kind: Kind, to_i: int) -> void:
 	var a := _get_stack(from_kind, from_i)
 	var b := _get_stack(to_kind, to_i)
-	
-	#if a == null:
-		#return
-	#if not _accepts(to_kind, to_i, a) or not _accepts(from_kind, from_i, b):
-		#return
 
 	if b and from_kind == Kind.INVENTORY and to_kind == Kind.INVENTORY \
 			and a.item == b.item and a.item.max_stack > 1:
@@ -123,4 +120,22 @@ func get_armor() -> ItemData:
 			var s: ItemStack = equipment[i]
 			return s.item if s else null
 	return null
+
+# Drop an item from the inventory
+func drop(kind: Kind, index: int) -> void:
+	#print("this is the drop function")
+	var s := _get_stack(kind, index)
+	if s == null: # don't try to drop if the slot is empty
+		return
+		
+	# Only drop one item at a time
+	item_dropped.emit(s.item, 1)
+	s.quantity -= 1
+	if s.quantity <= 0: 
+		_set_stack(kind, index, null)
+		
+	inventory_changed.emit() # refresh the view
+
+
+	
 	

@@ -12,6 +12,7 @@ func _ready() -> void:
 	# Set the player starting position
 	player.global_position = Vector2(randi_range(0,700),randi_range(000,500))#Vector2(500, 300)
 	player.HealthChanged.connect(GameOver)
+	Inventory.item_dropped.connect(DropItem)
 	
 
 func GameOver() -> void:
@@ -21,3 +22,30 @@ func GameOver() -> void:
 		game_over_screen.show()
 		hud.hide()
 		get_tree().paused = true
+		
+# Puts a dropped item back into the environment
+func DropItem(item: ItemData, _quantity: int) -> void:
+	print("trying to drop ", item.display_name, " back into the world!")
+	#print("scene path: ", item.scene)
+
+	if item.scene:
+		var object_scene = load(item.scene) as PackedScene
+		#if object_scene == null:
+			#return
+		
+		var object = object_scene.instantiate()
+	
+		# Drop it close to the player
+		var drop_distance = 50 #20
+		var margin = 75 # add a margin to the boundary
+		
+		object.global_position = player.global_position + Vector2(drop_distance, 0)
+		# drop it depending on where the player is standing
+		object.global_position = player.global_position + drop_distance * player.cardinal_direction
+		
+		# Check that it isn't being dropped out of bounds
+		object.global_position.x = clamp(object.global_position.x, player.limit_left + margin, player.limit_right - margin)
+		object.global_position.y = clamp(object.global_position.y, player.limit_top + margin, player.limit_bottom - margin)
+		#print(object.global_position)
+		add_child(object)
+				 

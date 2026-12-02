@@ -8,6 +8,7 @@ script = ExtResource("2_ruvb2")
 id = "Hammer"
 display_name = "Hammer"
 icon = ExtResource("1_e2o1h")
+scene = "uid://c4v3ws18tj6io"
 type = 0
 equip_slot = 1
 damage = 6
