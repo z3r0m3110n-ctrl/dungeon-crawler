@@ -56,7 +56,7 @@ var player : Node2D
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var hit_box: HitBox = $HitBox
-@onready var tilemap: LevelTileMap = $"../Environment/Grass"
+@onready var tilemap: LevelTileMap = $"../../Environment/Grass"
 
 
 

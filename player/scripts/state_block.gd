@@ -20,9 +20,9 @@ func Enter() -> void:
 		await get_tree().create_timer(0.6).timeout
 		player.can_block = false
 		cooldown_timer.start()
-		print("cooldown timer started")
+		print("block cooldown timer started")
 	else:
-		print("cooldown timer left: ", cooldown_timer.time_left)
+		print("block cooldown timer left: ", cooldown_timer.time_left)
 
 
 ## What happens when the player exits this State?

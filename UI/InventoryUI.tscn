@@ -34,14 +34,16 @@ text = "Inventory"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Help" type="Label" parent="InventoryPanel" unique_id=1450700779]
+[node name="Help" type="Label" parent="InventoryPanel" unique_id=197315154]
 layout_mode = 0
-offset_left = 422.25
-offset_top = 571.51
-offset_right = 780.25
-offset_bottom = 620.51
-text = "Press I to exit the inventory.
-Drag equipment to its respective slot to equip."
+offset_left = 709.02
+offset_top = 141.96
+offset_right = 1067.02
+offset_bottom = 268.96002
+text = "INVENTORY CONTROLS
+Click & drag - Equip items
+Shift + Click - Drop items
+I - Exit inventory"
 horizontal_alignment = 1
 
 [node name="MainLayout" type="VBoxContainer" parent="InventoryPanel" unique_id=833928758]

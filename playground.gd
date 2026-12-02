@@ -3,6 +3,7 @@ class_name Playground extends Node2D
 @onready var game_over_screen: Node2D = $UI/GameOver
 @onready var player: Player = $Player
 @onready var hud: CanvasLayer = $HUD
+@onready var world_items: Node2D = $WorldItems
 
 
 # Called when the node enters the scene tree for the first time.
@@ -36,7 +37,7 @@ func DropItem(item: ItemData, _quantity: int) -> void:
 		var object = object_scene.instantiate()
 	
 		# Drop it close to the player
-		var drop_distance = 50 #20
+		var drop_distance = 100 #20
 		var margin = 75 # add a margin to the boundary
 		
 		object.global_position = player.global_position + Vector2(drop_distance, 0)
@@ -47,5 +48,4 @@ func DropItem(item: ItemData, _quantity: int) -> void:
 		object.global_position.x = clamp(object.global_position.x, player.limit_left + margin, player.limit_right - margin)
 		object.global_position.y = clamp(object.global_position.y, player.limit_top + margin, player.limit_bottom - margin)
 		#print(object.global_position)
-		add_child(object)
-				 
+		world_items.add_child(object)

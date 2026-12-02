@@ -22,7 +22,6 @@ var limit_bottom : int = 0
 @onready var sprite : Sprite2D = $Sprite2D
 @onready var state_machine : PlayerStateMachine = $StateMachine
 @onready var tilemap: LevelTileMap = $"../Environment/Grass"
-@export var maxhealth : int = 100
 @onready var particles: CPUParticles2D = $CPUParticles2D
 @onready var hurt_box: HurtBox = $Interactions/HurtBox
 @onready var cooldown_timer: Timer = $CooldownTimer
