@@ -176,3 +176,5 @@ index = 22
 [node name="InventorySlot23" parent="InventoryPanel/MainLayout/GridContainer" unique_id=355901582 instance=ExtResource("2_7cfyf")]
 layout_mode = 2
 index = 23
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="InventoryPanel" unique_id=1239244387]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://5mvj1jj11u5r"]
+
+[ext_resource type="Script" uid="uid://b05r6nt4s4aky" path="res://props/scripts/pickable.gd" id="1_6eqrl"]
+[ext_resource type="Resource" uid="uid://c4o7uow0niwc0" path="res://props/armor/Scalemail.tres" id="2_6eqrl"]
+[ext_resource type="Texture2D" uid="uid://iaweabh2rkgj" path="res://props/armor/Scalemail.png" id="3_qerbw"]
+[ext_resource type="Texture2D" uid="uid://5fdtduat7nfi" path="res://props/sprites/shadow.png" id="4_kebht"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw8p"]
+size = Vector2(73, 72)
+
+[node name="Scalemail" type="Area2D" unique_id=1954315363]
+script = ExtResource("1_6eqrl")
+item = ExtResource("2_6eqrl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129702706]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_qerbw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253261782]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_sfw8p")
+
+[node name="Label" type="Label" parent="." unique_id=1924912062]
+offset_left = -57.0
+offset_top = -80.0
+offset_right = 57.0
+offset_bottom = -57.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47058824)
+text = "Scalemail
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=828254976]
+visible = false
+position = Vector2(1, 42)
+scale = Vector2(3.9849558, 1.1356707)
+texture = ExtResource("4_kebht")

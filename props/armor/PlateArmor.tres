@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://be1uj0evlkwf8"]
+
+[ext_resource type="Texture2D" uid="uid://b4swbu71u74og" path="res://props/armor/PlateArmor.png" id="1_fvisl"]
+[ext_resource type="Script" uid="uid://jcmflwpps5kr" path="res://inventory/scripts/item_data.gd" id="2_4l3q5"]
+
+[resource]
+script = ExtResource("2_4l3q5")
+id = "Plate_Armor"
+display_name = "Plate Armor"
+icon = ExtResource("1_fvisl")
+scene = "uid://cuf1vvsgeqlmh"
+type = 1
+equip_slot = 2
+damage = 5
+protection = 40
+metadata/_custom_type_script = "uid://jcmflwpps5kr"

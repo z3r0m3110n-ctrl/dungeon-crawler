@@ -3,8 +3,10 @@ class_name InventoryUI extends CanvasLayer
 @onready var grid: GridContainer = $InventoryPanel/MainLayout/GridContainer
 @onready var equipment_panel: Control = $InventoryPanel/MainLayout/EquipmentPanel
 @onready var hud: CanvasLayer = $"../../HUD"
+@onready var audio: AudioStreamPlayer = $InventoryPanel/AudioStreamPlayer
 
 #const SHORT_SWORD := preload("res://props/weapons/swords/short_sword.tres") # testing
+var equip_weapon_sound = preload("res://UI/audio/weapon_equip.wav")
 
 var ui_slots: Array[SlotUI] = []
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 
 	Inventory.setup_equipment(layout)        
 	Inventory.inventory_changed.connect(_refresh)
+	Inventory.weapon_changed.connect(_new_weapon)
 	_refresh()
 	hide()
 	
@@ -52,3 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.hide()
 		else:
 			hud.show()
+
+func _new_weapon() -> void:
+	# equip weapon audio
+	var weapon = Inventory.get_weapon()
+	if weapon:
+		audio.stream = equip_weapon_sound
+		audio.play()

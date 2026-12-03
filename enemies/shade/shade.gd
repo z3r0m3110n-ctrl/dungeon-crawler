@@ -24,9 +24,9 @@ var health : int = 5
 var in_danger : bool = false
 
 var direction : Vector2 = Vector2.ZERO
-var speed_walk : float = 75.0
-var speed_idle : float = 0.0
-var speed_chasing : float = 200.0
+const SPEED_WALK : float = 75.0
+const SPEED_IDLE : float = 0.0
+const SPEED_CHASING : float = 200.0
 var speed_multiplier : float = 1.0 # speed effect
 var speed : float = 0.0
 var thug_wannabe : int = 10 # time in the same direction 
@@ -200,14 +200,14 @@ func wandering():
 		random_direction = randi_range (1, 4)
 		if randf() < 0.4: # sometimes walk, sometimes idle
 			animation_state = "idle"
-			speed = speed_idle
+			speed = SPEED_IDLE
 			if randf() < 0.2: # sometimes the shade will make an ugly hiss
 				audio.stream = hiss_sound
 				audio.pitch_scale = randf_range (0.5, 1.5)
 				audio.play() 
 		else:
 			animation_state = "walk"
-			speed = speed_walk * speed_multiplier
+			speed = SPEED_WALK * speed_multiplier
 	
 	shade_sprite.flip_h = false	
 	if random_direction == 1: # down
@@ -232,7 +232,7 @@ func wandering():
 
 func chasing():
 	animation_state = "walk"
-	speed = speed_chasing * speed_multiplier
+	speed = SPEED_CHASING * speed_multiplier
 	
 	direction = global_position.direction_to(player.get_node("Sprite2D").global_position)
 	#print("direction: ", direction)
@@ -279,7 +279,7 @@ func chasing():
 	#)
 	
 func attack ():
-	speed = speed_idle
+	speed = SPEED_IDLE
 	animation_state = "idle"
 	update_animation()
 	

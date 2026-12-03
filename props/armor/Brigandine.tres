@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bukmaubqe5l8q"]
+
+[ext_resource type="Texture2D" uid="uid://jr6n1i5rbki4" path="res://props/armor/Brigandine.png" id="1_rgbw4"]
+[ext_resource type="Script" uid="uid://jcmflwpps5kr" path="res://inventory/scripts/item_data.gd" id="2_qa22x"]
+
+[resource]
+script = ExtResource("2_qa22x")
+id = "Brigandine"
+display_name = "Brigandine"
+icon = ExtResource("1_rgbw4")
+scene = "uid://cj0130q31167o"
+type = 1
+equip_slot = 2
+damage = 5
+protection = 8
+metadata/_custom_type_script = "uid://jcmflwpps5kr"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://crdlrjg71oirn"]
+
+[ext_resource type="Texture2D" uid="uid://bvrwrymu2leh3" path="res://props/armor/Chainmail.png" id="1_1huy4"]
+[ext_resource type="Script" uid="uid://jcmflwpps5kr" path="res://inventory/scripts/item_data.gd" id="2_yw8bl"]
+
+[resource]
+script = ExtResource("2_yw8bl")
+id = "Chainmail"
+display_name = "Chainmail"
+icon = ExtResource("1_1huy4")
+scene = "uid://bt3f1ugqownfv"
+type = 1
+equip_slot = 2
+damage = 5
+protection = 15
+metadata/_custom_type_script = "uid://jcmflwpps5kr"

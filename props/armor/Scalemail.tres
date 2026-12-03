@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c4o7uow0niwc0"]
+
+[ext_resource type="Texture2D" uid="uid://iaweabh2rkgj" path="res://props/armor/Scalemail.png" id="1_4jdvt"]
+[ext_resource type="Script" uid="uid://jcmflwpps5kr" path="res://inventory/scripts/item_data.gd" id="2_ku5ta"]
+
+[resource]
+script = ExtResource("2_ku5ta")
+id = "Scalemail"
+display_name = "Scalemail"
+icon = ExtResource("1_4jdvt")
+scene = "uid://5mvj1jj11u5r"
+type = 1
+equip_slot = 2
+damage = 5
+protection = 18
+metadata/_custom_type_script = "uid://jcmflwpps5kr"
