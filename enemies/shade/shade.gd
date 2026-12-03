@@ -24,10 +24,11 @@ var health : int = 5
 var in_danger : bool = false
 
 var direction : Vector2 = Vector2.ZERO
-var speed_walk : int = 75
-var speed_idle : int = 0
-var speed_danger : int = 200
-var speed : int = 0
+var speed_walk : float = 75.0
+var speed_idle : float = 0.0
+var speed_chasing : float = 200.0
+var speed_multiplier : float = 1.0 # speed effect
+var speed : float = 0.0
 var thug_wannabe : int = 10 # time in the same direction 
 var random_direction : int = 1
 var animation_state : String = "idle"
@@ -72,16 +73,35 @@ func _ready() -> void:
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
 	
 func TakeDamage(damage : int, _damageEffect : ItemData.WeaponEnchantmentType) -> void:
+	var tween : Tween
+	
 	modulate = Color.WHITE
 	cpu_particles_2d.color = Color.WHITE
 	cpu_particles_2d.texture = load("res://Tile Maps/particles/blast-dark.png")
+	print("damage effect: ",_damageEffect)
 	if _damageEffect == ItemData.WeaponEnchantmentType.FIRE:
 		print(name ," burning")
-		var tween = create_tween()
+		tween = create_tween()
 		tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
 		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 		damage += 1
-		cpu_particles_2d.texture = load("res://Tile Maps/particles/blast.png")
+		cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
+	elif _damageEffect == ItemData.WeaponEnchantmentType.ABSORBLIFE:
+		print("player absorbs health")
+		tween = create_tween()
+		tween.tween_property(self, "modulate", Color.BLUE_VIOLET, 0.2)
+		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+		cpu_particles_2d.texture = load("res://Tile Maps/particles/absorb-life.png")
+		player.GetHurt(-damage)
+	elif _damageEffect == ItemData.WeaponEnchantmentType.ICE:
+		# shade slows down
+		print(name, " freezing")
+		cpu_particles_2d.texture = load("res://Tile Maps/particles/ice.png")
+		tween = create_tween()
+		tween.tween_property(self, "modulate", Color.AQUA, 0.2)
+		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+		speed_multiplier = 0.25
+		animation_player.speed_scale = 0.25
 
 	health -= damage
 	print(name ," health: ", health)
@@ -108,7 +128,9 @@ func TakeDamage(damage : int, _damageEffect : ItemData.WeaponEnchantmentType) ->
 
 	
 	if health <= 0:
-		var tween : Tween = create_tween()
+		if tween and tween.is_running():
+			tween.kill()
+		tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 1.0) #fade out
 		await tween.finished
 		queue_free() # he died
@@ -173,7 +195,6 @@ func _physics_process(_delta):
 func wandering(): 	
 	#print("wandering")
 	thug_wannabe -= 1
-	#print("thug_wannabe:", thug_wannabe)
 	if thug_wannabe <= 0: # get new direction
 		thug_wannabe = randi_range (50, 320)
 		random_direction = randi_range (1, 4)
@@ -186,11 +207,7 @@ func wandering():
 				audio.play() 
 		else:
 			animation_state = "walk"
-			speed = speed_walk
-		
-		#if in_danger: # need to run
-			#animation_state = "walk"
-			#speed = speed_danger
+			speed = speed_walk * speed_multiplier
 	
 	shade_sprite.flip_h = false	
 	if random_direction == 1: # down
@@ -215,7 +232,7 @@ func wandering():
 
 func chasing():
 	animation_state = "walk"
-	speed = speed_danger
+	speed = speed_chasing * speed_multiplier
 	
 	direction = global_position.direction_to(player.get_node("Sprite2D").global_position)
 	#print("direction: ", direction)

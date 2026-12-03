@@ -11,5 +11,6 @@ icon = ExtResource("1_hongx")
 scene = "uid://dmmobj4shvxmg"
 type = 0
 equip_slot = 1
-damage = 3
+damage = 2
+weapon_enchantment = 3
 metadata/_custom_type_script = "uid://jcmflwpps5kr"

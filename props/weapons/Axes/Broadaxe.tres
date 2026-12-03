@@ -12,4 +12,5 @@ scene = "uid://c7aaqledmgk6q"
 type = 0
 equip_slot = 1
 damage = 4
+weapon_enchantment = 2
 metadata/_custom_type_script = "uid://jcmflwpps5kr"

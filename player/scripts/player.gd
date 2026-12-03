@@ -86,11 +86,13 @@ func AnimDirection() -> String:
 		return "side"
 
 
-func GetHurt(damage : int) -> void:
-	
-	if damage > 0:
+func GetHurt(damage : int) -> void:	
+	if state_machine.current_state.name == "Block":
+		damage = 0 # damage is blocked
+		print("Damage blocked")
+	else:
 		# show blood particle effect
-		if health > 0:
+		if state_machine.current_state.name != "Die":
 			particles.amount = 20 #50
 			particles.scale_amount_min = 0.2
 			particles.scale_amount_max = 0.5
@@ -109,18 +111,8 @@ func GetHurt(damage : int) -> void:
 			particles.damping_max = 0.0;
 			particles.lifetime = 0.6
 			particles.emitting = true
-	
-	
-	# lose health if damage is positive, otherwise gain health
-	if damage < 0: 
-		health  -= damage
-	else:
-		if state_machine.current_state.name == "Block":
-			damage = 0 # damage is blocked
-			print("Damage blocked")
-		else:
-			damage = roundi(damage * (100 - protection) / 100.0)
-		health  -= damage
+		damage = roundi(damage * (100 - protection) / 100.0)
+	health  -= damage # lose health if damage is positive, otherwise gain health
 	health = clampi(health, 0, 100)
 	
 	
