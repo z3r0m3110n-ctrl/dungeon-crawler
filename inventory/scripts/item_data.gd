@@ -19,32 +19,32 @@ enum EquipSlot {
 	HEAD,
 }
 
-enum WeaponEnchantmentType {
-	NONE,
-	FIRE,
-	ABSORBLIFE,
-	ICE,
-	POISON,
-	CULLING, #instanly kills monsters below level xx
-	LIGHTNING,
-	HOLY,
-	ECLIPSE
-}
-
-enum ArmorEnchantmentType {
-	NONE,
-	THORNS, # when damage is dealt to the player, xx% is reflected back to enemies
-	FIRERES,
-	ICERES,
-	LIGHTNINGRES,
-	HOLYRES,
-	ECLIPSERES,
-	POISONRES,
-	SPEED,
-	MOREHEALTH,
-	IRONFIST, # unarmed strikes from the player deal more damage
-	STEALTH, # monsters have xx% chance of detecting player
-}
+#enum WeaponEnchantmentType {
+	#NONE,
+	#FIRE,
+	#ABSORBLIFE,
+	#ICE,
+	#POISON,
+	#CULLING, #instanly kills monsters below level xx
+	#LIGHTNING,
+	#HOLY,
+	#ECLIPSE
+#}
+#
+#enum ArmorEnchantmentType {
+	#NONE,
+	#THORNS, # when damage is dealt to the player, xx% is reflected back to enemies
+	#FIRERES,
+	#ICERES,
+	#LIGHTNINGRES,
+	#HOLYRES,
+	#ECLIPSERES,
+	#POISONRES,
+	#SPEED,
+	#MOREHEALTH,
+	#IRONFIST, # unarmed strikes from the player deal more damage
+	#STEALTH, # monsters have xx% chance of detecting player
+#}
 
 # This is the general information for the item
 @export_multiline var description := ""
@@ -61,82 +61,82 @@ enum ArmorEnchantmentType {
 # WeaponStats
 @export_group("Weapon")
 @export var damage := 0
-@export var weapon_enchantment : WeaponEnchantmentType = WeaponEnchantmentType.NONE
+@export var weapon_enchantment : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE
 
 
 # Armor Stats
 @export_group("Armor")
 @export var protection := 0
-@export var armor_enchantment : ArmorEnchantmentType = ArmorEnchantmentType.NONE
+@export var armor_enchantment : EffectType.ArmorEnchantmentType = EffectType.ArmorEnchantmentType.NONE
 
 func CreateTooltip() -> String:
 	var st : String = "%s" % [display_name]
 	if type == ItemType.WEAPON:
-		if weapon_enchantment == WeaponEnchantmentType.NONE:
+		if weapon_enchantment == EffectType.WeaponEnchantmentType.NONE:
 			st = "%s\nDamage: %s" % [display_name, damage]
 		else:
 			match weapon_enchantment:
-				WeaponEnchantmentType.FIRE:
+				EffectType.WeaponEnchantmentType.FIRE:
 					st = "Flaming %s\nDamage: %s" % [display_name, damage]
 					st += "\nFire Damage: 1"
-				WeaponEnchantmentType.ABSORBLIFE:
+				EffectType.WeaponEnchantmentType.ABSORBLIFE:
 					st = "%s of Vampirism\nDamage: %s" % [display_name, damage]
 					st += "\nAbsorbs life from enemy"
-				WeaponEnchantmentType.ICE:
+				EffectType.WeaponEnchantmentType.ICE:
 					st = "Freezing %s\nDamage: %s" % [display_name, damage]
 					st += "\nFrost Damage: 1"
-				WeaponEnchantmentType.POISON:
+				EffectType.WeaponEnchantmentType.POISON:
 					st = "Poisonous %s\nDamage: %s" % [display_name, damage]
 					st += "\nPoison Damage: 1" # TODO: lingering effect
-				WeaponEnchantmentType.CULLING:
+				EffectType.WeaponEnchantmentType.CULLING:
 					st = "Reaper's %s\nDamage: %s" % [display_name, damage]
 					st += "\nInstantly kills monsters below level 3" # TODO: confirm level
-				WeaponEnchantmentType.LIGHTNING:
+				EffectType.WeaponEnchantmentType.LIGHTNING:
 					st = "Shocking %s\nDamage: %s" % [display_name, damage]
 					st += "\nLightning Damage: 1"
-				WeaponEnchantmentType.HOLY:
+				EffectType.WeaponEnchantmentType.HOLY:
 					st = "Blessed %s\nDamage: %s" % [display_name, damage]
 					st += "\nHoly Damage: 1" 
-				WeaponEnchantmentType.ECLIPSE:
+				EffectType.WeaponEnchantmentType.ECLIPSE:
 					st = "Devil's %s\nDamage: %s" % [display_name, damage]
 					st += "\nEclipse Damage: 1" 
 
 	elif type == ItemType.ARMOR:
-		if armor_enchantment == ArmorEnchantmentType.NONE:
+		if armor_enchantment == EffectType.ArmorEnchantmentType.NONE:
 			st = "%s\nProtection: %s" % [display_name, protection]
 		else:
 			match armor_enchantment:
-				ArmorEnchantmentType.THORNS:
+				EffectType.ArmorEnchantmentType.THORNS:
 					st = "Thorny %s\nProtection: %s" % [display_name, protection]
 					st += "\n25% damage reflected back to enemies"
-				ArmorEnchantmentType.FIRERES:
+				EffectType.ArmorEnchantmentType.FIRERES:
 					st = "Crimson %s\nProtection: %s" % [display_name, protection]
 					st += "\nFire protection"
-				ArmorEnchantmentType.ICERES:
+				EffectType.ArmorEnchantmentType.ICERES:
 					st = "Insulating %s\nProtection: %s" % [display_name, protection]
 					st += "\nIce protection"
-				ArmorEnchantmentType.LIGHTNINGRES:
+				EffectType.ArmorEnchantmentType.LIGHTNINGRES:
 					st = "Rubber-Sealed %s\nProtection: %s" % [display_name, protection]
 					st += "\nLightning protection"
-				ArmorEnchantmentType.HOLYRES:
+				EffectType.ArmorEnchantmentType.HOLYRES:
 					st = "Blasphemous %s\nProtection: %s" % [display_name, protection]
 					st += "\nHoly protection"
-				ArmorEnchantmentType.ECLIPSERES:
+				EffectType.ArmorEnchantmentType.ECLIPSERES:
 					st = "%s of Prayers\nProtection: %s" % [display_name, protection]
 					st += "\nEclipse protection"
-				ArmorEnchantmentType.POISONRES:
+				EffectType.ArmorEnchantmentType.POISONRES:
 					st = "Apothcary's %s\nProtection: %s" % [display_name, protection]
 					st += "\nPoison protection"
-				ArmorEnchantmentType.SPEED:
+				EffectType.ArmorEnchantmentType.SPEED:
 					st = "Winged %s\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer can move faster"
-				ArmorEnchantmentType.MOREHEALTH:
+				EffectType.ArmorEnchantmentType.MOREHEALTH:
 					st = "Reptilitan %s\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer has more health"
-				ArmorEnchantmentType.IRONFIST:
+				EffectType.ArmorEnchantmentType.IRONFIST:
 					st = "%s of the Brawler\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer deals more unarmed damage"
-				ArmorEnchantmentType.STEALTH:
+				EffectType.ArmorEnchantmentType.STEALTH:
 					st = "%s of the Knave\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer has a 25% chance to be undetected by enemies"
 	else:

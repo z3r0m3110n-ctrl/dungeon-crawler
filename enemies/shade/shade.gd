@@ -1,9 +1,5 @@
 class_name Shade extends EnemyBase
 
-# In WANDERING the shade will walk around the map, and occasionally idle. In CHASING the shade 
-# will, upon seeing the player, re-use the same walking speed for "danger", until it reaches the 
-# player and starts the ATTACKING phase upon reaching them, and claw the player until the player 
-# lies dead. It will then return to WANDERING.
 enum ShadeState  {
 	WANDERING, 
 	CHASING,
@@ -33,17 +29,12 @@ var thug_wannabe : int = 10 # time in the same direction
 var random_direction : int = 1
 var animation_state : String = "idle"
 
-
-var hit_damage : int = 5 # how much damage the sprite does when it hits the player
-
 var burn_time : float = 0.0
 
 var monster_sight = 400 #300 # This is how far the enemy will see the player.
 var the_prey_is_in_sight : bool = false
 
 var target_position = Vector2.ZERO # drawing debug line
-
-#var hiss_sound = preload("res://enemies/audio/hiss.wav")
 
 @onready var shade_sprite: Sprite2D = $Shade
 
@@ -194,7 +185,7 @@ func attack ():
 	
 	#await get_tree().create_timer(1).timeout
 	if player != null and attack_timer.is_stopped(): #don't attack the player if he's dead
-		player.GetHurt(hit_damage)
+		player.GetHurt(data.hit_damage)
 		attack_timer.start()
 		
 		
@@ -214,10 +205,3 @@ func update_animation():
 		velocity = speed * Vector2.DOWN
 		animation_player.play(animation_state + "_down")
 	
-#func UpdateLimits(bounds : Array[Vector2]) -> void:
-	#if bounds == []:
-		#return # there are no bounds
-	#limit_left = int(bounds[0].x)
-	#limit_top = int(bounds[0].y)
-	#limit_right = int(bounds[1].x)
-	#limit_bottom = int(bounds[1].y)

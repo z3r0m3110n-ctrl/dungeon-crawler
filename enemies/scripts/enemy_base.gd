@@ -31,30 +31,29 @@ func _ready() -> void:
 	# get the level map limits
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
 	
-	
 
-func TakeDamage(damage : int, _damageEffect : ItemData.WeaponEnchantmentType) -> void:
+func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) -> void:
 	var tween : Tween
 	
 	modulate = Color.WHITE
 	cpu_particles_2d.color = Color.WHITE
 	cpu_particles_2d.texture = load("res://Tile Maps/particles/blast-dark.png")
 	print("damage effect: ",_damageEffect)
-	if _damageEffect == ItemData.WeaponEnchantmentType.FIRE:
+	if _damageEffect == EffectType.WeaponEnchantmentType.FIRE:
 		print(name ," burning")
 		tween = create_tween()
 		tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
 		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 		damage += 1
 		cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
-	elif _damageEffect == ItemData.WeaponEnchantmentType.ABSORBLIFE:
+	elif _damageEffect == EffectType.WeaponEnchantmentType.ABSORBLIFE:
 		print("player absorbs health")
 		tween = create_tween()
 		tween.tween_property(self, "modulate", Color.BLUE_VIOLET, 0.2)
 		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 		cpu_particles_2d.texture = load("res://Tile Maps/particles/absorb-life.png")
 		player.GetHurt(-damage)
-	elif _damageEffect == ItemData.WeaponEnchantmentType.ICE:
+	elif _damageEffect == EffectType.WeaponEnchantmentType.ICE:
 		# shade slows down
 		print(name, " freezing")
 		cpu_particles_2d.texture = load("res://Tile Maps/particles/ice.png")

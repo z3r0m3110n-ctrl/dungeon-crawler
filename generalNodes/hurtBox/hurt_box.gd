@@ -3,10 +3,10 @@ class_name HurtBox extends Area2D
 
 # Define default weapon stats. This is used if no weapon is equipped
 const DEFAULT_DAMAGE : int = 1
-const DEFAULT_DAMAGE_EFFECT : ItemData.WeaponEnchantmentType = ItemData.WeaponEnchantmentType.NONE
+const DEFAULT_DAMAGE_EFFECT : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE
 
 @export var damage : int = 0
-@export var damageEffect : ItemData.WeaponEnchantmentType = ItemData.WeaponEnchantmentType.NONE
+@export var damageEffect : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE
 
 #var max_damage : int = 3
 
@@ -30,7 +30,7 @@ func SetBonusDamage(d : int) -> void:
 	damage += d
 
 
-func SetDamageEffect(enchant : ItemData.WeaponEnchantmentType) -> void:
+func SetDamageEffect(enchant : EffectType.WeaponEnchantmentType) -> void:
 	damageEffect = enchant
 		
 

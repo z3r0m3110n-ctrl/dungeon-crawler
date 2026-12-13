@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cucsvcll2ipw4" path="res://player/player.tscn" id="1_rupst"]
 [ext_resource type="PackedScene" uid="uid://dmmobj4shvxmg" path="res://props/weapons/swords/short_sword.tscn" id="2_jgc46"]
 [ext_resource type="PackedScene" uid="uid://cvv6ld2e1yqpi" path="res://props/barrels/barrel.tscn" id="4_is3ju"]
-[ext_resource type="PackedScene" uid="uid://dsvh5ii4i0r1y" path="res://enemies/shade/shade.tscn" id="5_o00ia"]
 [ext_resource type="Script" uid="uid://b5j25whqnypnh" path="res://player/scripts/health_bar.gd" id="6_4bqqs"]
 [ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="6_v7dth"]
 [ext_resource type="Texture2D" uid="uid://dj63pxyho0aju" path="res://props/sprites/blood-drop.png" id="7_ynsuh"]
@@ -25,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://b038tuacktu74" path="res://props/weapons/swords/Scimitar.tscn" id="18_ycdrs"]
 [ext_resource type="PackedScene" uid="uid://5mvj1jj11u5r" path="res://props/armor/Scalemail.tscn" id="19_2g8h0"]
 [ext_resource type="PackedScene" uid="uid://b02ygbenfv6wx" path="res://props/weapons/blunt/Mace.tscn" id="19_5m40n"]
+[ext_resource type="PackedScene" uid="uid://bl38klpupt0b2" path="res://enemies/orc/orc.tscn" id="20_g64nf"]
 [ext_resource type="PackedScene" uid="uid://c4v3ws18tj6io" path="res://props/weapons/blunt/Hammer.tscn" id="20_jufm4"]
 [ext_resource type="PackedScene" uid="uid://c142gg7koeytp" path="res://props/weapons/blunt/Flange.tscn" id="21_ymgag"]
 [ext_resource type="PackedScene" uid="uid://c7aaqledmgk6q" path="res://props/weapons/Axes/Broadaxe.tscn" id="22_ymgag"]
@@ -12051,7 +12051,6 @@ script = ExtResource("1_o00ia")
 
 [node name="Player" parent="." unique_id=1161850489 instance=ExtResource("1_rupst")]
 position = Vector2(23, 29)
-motion_mode = 1
 wall_min_slide_angle = 0.17453292
 
 [node name="WorldItems" type="Node2D" parent="." unique_id=661238242]
@@ -12080,26 +12079,6 @@ position = Vector2(2303, 951)
 
 [node name="Barrel2" parent="WorldItems" unique_id=1239069520 instance=ExtResource("4_is3ju")]
 position = Vector2(1366, 145)
-
-[node name="Shade" parent="WorldItems" unique_id=1663971825 instance=ExtResource("5_o00ia")]
-position = Vector2(1027, 834)
-motion_mode = 1
-
-[node name="Shade5" parent="WorldItems" unique_id=1713083619 instance=ExtResource("5_o00ia")]
-position = Vector2(446.14087, 1507.1833)
-motion_mode = 1
-
-[node name="Shade4" parent="WorldItems" unique_id=1701184309 instance=ExtResource("5_o00ia")]
-position = Vector2(3686.889, 206.97087)
-motion_mode = 1
-
-[node name="Shade2" parent="WorldItems" unique_id=2110099901 instance=ExtResource("5_o00ia")]
-position = Vector2(3339, 1949)
-motion_mode = 1
-
-[node name="Shade3" parent="WorldItems" unique_id=499919608 instance=ExtResource("5_o00ia")]
-position = Vector2(2108, 1294)
-motion_mode = 1
 
 [node name="Dagger" parent="WorldItems" unique_id=361602721 instance=ExtResource("8_dk0co")]
 position = Vector2(3832.3728, 1662.7666)
@@ -12196,6 +12175,9 @@ position = Vector2(3494.156, 1331.4109)
 
 [node name="Scalemail2" parent="WorldItems" unique_id=731607078 instance=ExtResource("19_2g8h0")]
 position = Vector2(2982.071, 529.2349)
+
+[node name="Orc" parent="WorldItems" unique_id=130842109 instance=ExtResource("20_g64nf")]
+position = Vector2(708.7517, 1141.6434)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=507913243]
 

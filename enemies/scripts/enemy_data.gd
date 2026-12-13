@@ -6,4 +6,8 @@ class_name EnemyData extends Resource
 @export var max_health : int = 5
 @export var sound : AudioStream
 
-@export var hit_damage : int = 1 # how much damage the sprite does when it hits the player
+# Combat stats
+@export var hit_damage : int = 1 # how much damage the enemy does when it hits the player
+@export var inflicts: Array[EffectType.WeaponEnchantmentType] = []
+@export var weaknesses: Array[EffectType.WeaponEnchantmentType] = []
+@export var resistances: Array[EffectType.WeaponEnchantmentType] = []

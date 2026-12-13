@@ -10,4 +10,6 @@ min_health = 7
 max_health = 10
 sound = ExtResource("2_4kvnc")
 hit_damage = 5
+weaknesses = Array[int]([7])
+resistances = Array[int]([8])
 metadata/_custom_type_script = "uid://b71patg4380t"

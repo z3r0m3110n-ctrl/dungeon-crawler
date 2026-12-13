@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://crybkcj2abm3r"]
+
+[ext_resource type="Script" uid="uid://b71patg4380t" path="res://enemies/scripts/enemy_data.gd" id="1_8syrf"]
+[ext_resource type="AudioStream" uid="uid://dgjxi0kqiagev" path="res://enemies/audio/orc_attack.wav" id="2_utbgf"]
+
+[resource]
+script = ExtResource("1_8syrf")
+display_name = "Orc"
+min_health = 10
+max_health = 15
+sound = ExtResource("2_utbgf")
+hit_damage = 7
+inflicts = Array[int]([1])
+weaknesses = Array[int]([1])
+resistances = Array[int]([3])
+metadata/_custom_type_script = "uid://b71patg4380t"

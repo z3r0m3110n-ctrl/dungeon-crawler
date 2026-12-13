@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://bpbwkq0myvgrw"
 
 LevelManager="*uid://cwvf4nl85se07"
 Inventory="*uid://bjvtmuets30kw"
+EffectType="*uid://bg6fl72ejj8wc"
 
 [display]
 
