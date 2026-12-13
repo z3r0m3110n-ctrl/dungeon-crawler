@@ -74,10 +74,10 @@ func _physics_process(_delta):
 
 	if get_slide_collision_count() > 0: 
 		var collided_with = get_slide_collision(0)
-		print("collided_with: ", collided_with.get_collider().name) 
+		#print("collided_with: ", collided_with.get_collider().name) 
 		if collided_with.get_collider().name == "Player": 
 			attack() 
-			play_sound(data.sound)
+			PlaySound(data.sound)
 		else: # collided with an object 
 			# TODO: add some kind of unstuck logic
 			current_state = OrcState.IDLE

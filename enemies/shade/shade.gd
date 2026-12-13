@@ -84,7 +84,7 @@ func _physics_process(_delta):
 			attack() 
 			
 			# play a hissing sound if the player is there
-			play_sound(data.sound)
+			PlaySound(data.sound)
 			in_danger = true # beat the he
 			# wait to see if safe
 			await get_tree().create_timer(0.5).timeout
@@ -104,7 +104,7 @@ func wandering():
 			animation_state = "idle"
 			speed = SPEED_IDLE
 			if randf() < 0.2: # sometimes the shade will make an ugly hiss
-				play_sound(data.sound)
+				PlaySound(data.sound)
 		else:
 			animation_state = "walk"
 			speed = SPEED_WALK * speed_multiplier

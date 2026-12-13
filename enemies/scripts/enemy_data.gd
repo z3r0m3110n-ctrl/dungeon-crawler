@@ -11,3 +11,5 @@ class_name EnemyData extends Resource
 @export var inflicts: Array[EffectType.WeaponEnchantmentType] = []
 @export var weaknesses: Array[EffectType.WeaponEnchantmentType] = []
 @export var resistances: Array[EffectType.WeaponEnchantmentType] = []
+
+# TODO: Add default particles, different sounds

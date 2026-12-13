@@ -1,12 +1,14 @@
+# enemy_base.gd
 class_name EnemyBase extends CharacterBody2D
+# The base enemy class
 
-@export var data : EnemyData # data resource
-
+@export var data : EnemyData # data resource defined in enemy_data.gd
 
 var health : int = 5
 var player : Node2D
 
 var speed_multiplier : float = 1.0 # speed effect
+
 
 # map limits
 var limit_left : int = 0
@@ -39,35 +41,54 @@ func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) 
 	cpu_particles_2d.color = Color.WHITE
 	cpu_particles_2d.texture = load("res://Tile Maps/particles/blast-dark.png")
 	print("damage effect: ",_damageEffect)
+	
 	if _damageEffect == EffectType.WeaponEnchantmentType.FIRE:
-		print(name ," burning")
-		tween = create_tween()
-		tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
-		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
-		damage += 1
-		cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
+		if _damageEffect in data.resistances:
+			print(name ," reisted burning")
+		else:
+			print(name ," burning")
+			damage += 1 # normal damage amount
+			cpu_particles_2d.amount = 20
+			if _damageEffect in data.weaknesses:
+				print(name ," weakness to burning")
+				damage += 1 # weakness adds more damage
+				cpu_particles_2d.amount = 50
+			tween = create_tween()
+			tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
+			tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+			cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
 	elif _damageEffect == EffectType.WeaponEnchantmentType.ABSORBLIFE:
 		print("player absorbs health")
 		tween = create_tween()
 		tween.tween_property(self, "modulate", Color.BLUE_VIOLET, 0.2)
 		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 		cpu_particles_2d.texture = load("res://Tile Maps/particles/absorb-life.png")
+		cpu_particles_2d.amount = 20
 		player.GetHurt(-damage)
 	elif _damageEffect == EffectType.WeaponEnchantmentType.ICE:
-		# shade slows down
-		print(name, " freezing")
-		cpu_particles_2d.texture = load("res://Tile Maps/particles/ice.png")
-		tween = create_tween()
-		tween.tween_property(self, "modulate", Color.AQUA, 0.2)
-		tween.tween_property(self, "modulate", Color.WHITE, 0.2)
-		speed_multiplier = 0.25
-		animation_player.speed_scale = 0.25
+		if _damageEffect in data.resistances:
+			print(name ," reisted freezing")
+		else:
+			print(name ," freezing")
+			damage += 1 # normal damage amount
+			if _damageEffect in data.weaknesses:
+				print(name ,"weakness to freezing")
+				damage += 1 # weakness adds more damage
+				cpu_particles_2d.amount = 50
 
+			cpu_particles_2d.texture = load("res://Tile Maps/particles/ice.png")
+			tween = create_tween()
+			tween.tween_property(self, "modulate", Color.AQUA, 0.2)
+			tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+			# shade slows down
+			speed_multiplier = 0.25
+			animation_player.speed_scale = 0.25
+		
+	# apply damage to health
 	health -= damage
 	print(name ," health: ", health)
 	
 	# make the particles explode
-	cpu_particles_2d.amount = 30 #50
 	cpu_particles_2d.scale_amount_min = 0.2
 	cpu_particles_2d.scale_amount_max = 1.0
 	cpu_particles_2d.gravity = Vector2.ZERO
@@ -103,7 +124,7 @@ func UpdateLimits(bounds : Array[Vector2]) -> void:
 	limit_right = int(bounds[1].x)
 	limit_bottom = int(bounds[1].y)
 	
-func play_sound(stream: AudioStream) -> void:
+func PlaySound(stream: AudioStream) -> void:
 	if stream == null:
 		return
 	audio.stream = stream
