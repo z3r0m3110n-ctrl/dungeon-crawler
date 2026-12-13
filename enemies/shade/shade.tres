@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dbn4fk4hmhjbv"]
+
+[ext_resource type="Script" uid="uid://b71patg4380t" path="res://enemies/scripts/enemy_data.gd" id="1_3mdgv"]
+[ext_resource type="AudioStream" uid="uid://c6nksswe8k06x" path="res://enemies/audio/hiss.wav" id="2_4kvnc"]
+
+[resource]
+script = ExtResource("1_3mdgv")
+display_name = "Shade"
+min_health = 7
+max_health = 10
+sound = ExtResource("2_4kvnc")
+hit_damage = 5
+metadata/_custom_type_script = "uid://b71patg4380t"

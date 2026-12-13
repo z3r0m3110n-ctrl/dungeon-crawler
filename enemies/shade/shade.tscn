@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cuatrlljgriqw" path="res://enemies/shade/shade.gd" id="1_0ufoh"]
 [ext_resource type="Texture2D" uid="uid://bwht4yt3cjvfh" path="res://enemies/sprites/Shade_Idle.png" id="2_0ufoh"]
 [ext_resource type="PackedScene" uid="uid://b2hyhv1hxliah" path="res://generalNodes/hitBox/hit_box.tscn" id="2_i0osc"]
+[ext_resource type="Resource" uid="uid://dbn4fk4hmhjbv" path="res://enemies/shade/shade.tres" id="2_ms3gg"]
 [ext_resource type="Texture2D" uid="uid://6vo3su65jkff" path="res://enemies/sprites/Shade_Walk.png" id="4_3amuy"]
 [ext_resource type="Texture2D" uid="uid://dkkme3hko2n5a" path="res://Tile Maps/particles/blast-dark.png" id="5_st52h"]
 [ext_resource type="AudioStream" uid="uid://c6nksswe8k06x" path="res://enemies/audio/hiss.wav" id="6_st52h"]
@@ -229,6 +230,7 @@ _data = {
 collision_layer = 256
 collision_mask = 17
 script = ExtResource("1_0ufoh")
+data = ExtResource("2_ms3gg")
 
 [node name="Shade" type="Sprite2D" parent="." unique_id=2000197209]
 position = Vector2(-3, 11)
