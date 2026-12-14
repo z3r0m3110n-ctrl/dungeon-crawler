@@ -94,17 +94,30 @@ func chasing():
 	
 	direction = global_position.direction_to(player.get_node("Sprite2D").global_position)
 	#print("direction: ", direction)
+	var facing_step : float = 360.0/8 #360 degrees divided by 8 animations gives 45 degrees
+	var facing_margin : float = 8.0 # use this value to keep from flipping back and forth
+	if direction.length_squared() < 0.0001:
+		return
+		
 	var angle = fposmod(rad_to_deg(Vector2.UP.angle_to(direction)), 360.0)
 	#var angle = rad_to_deg(direction.angle()) #direction.angle()
 	#print("angle: ", angle)
+	
+	var center : float = current_facing * facing_step
+	var off := absf(fposmod(angle - center + 180.0, 360.0) - 180.0)
+
+	# Check if within the flip margin
+	if off < facing_step * 0.5 + facing_margin:
+		return
+	
 	# make the angle match one of the 8 directions
-	var new_facing = int(round(angle/45.0)) % 8
+	var new_facing: int = int(round(angle / facing_step)) % 8
 	if new_facing < 0: new_facing += 8 #keep it within the enum
 	#print("new_facing: ", new_facing)
 	if new_facing != current_facing:
 		current_facing = new_facing as Facing
 		update_animation()
-	
+
 	
 func attack ():
 	speed = SPEED_IDLE
