@@ -23,7 +23,7 @@ Note: This is an early prototype. Some features are still under development
 
 | Key | Action |
 |---|---|
-| Arrow Keys | Move the player |
+| Arrow Keys or W/A/S/D | Move the player |
 | Z | Attack |
 | B | Block with the shield|
 | I | Opens/closes the inventory |
@@ -38,8 +38,9 @@ Note: This is an early prototype. Some features are still under development
 - [v0.4.0 - Survival & World Expansion Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.4.0): The player has lost its immortality with the implementation of a health system, including a health bar with custom animation effects, damage incurred from enemies, and death animation features. The world has been expanded with a forest environment, improved terrain and collision detection.
 - [v0.5.0 - Inventory, Weapons & Power-Ups Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.5.0): Introduced health potions and damage-boosting power-ups, which can randomly drop from destructible barrels. Added new collectible weapons, including a glaive, alongside the short sword. Introduced a new inventory system, allowing players to collect items by clicking on them in the environment and open their inventory using the I key.
 - [v0.6.0 - Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.6.0): Added weapon stats that change the damage you deal, new weapons, and an armor system that reduces incoming damage by a percentage. The player can now block with the shield using the B key, with a cooldown to keep blocking balanced. Introduced the first magical enchantment, fire, which adds extra damage and burning particle effects. Item tooltips now show damage and enchantments, with enchanted items having unique names.
-- [v0.7.0 - Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.7.0): Inventory Complete & More Enchantments Update: The inventory now checks whether it is full, leaving items in the world and showing a fading on-screen message when there is no room. Items can be dropped from the inventory with Shift+click and reappear in the world in front of the player. Added the absorb life and ice weapon enchantments, with new particle effects, plus four new armor types: brigandine, chainmail, plate armor, and scalemail. Shades now fade out when defeated, and equipping a weapon plays a sound effect.
-
+- [v0.7.0 - Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.7.0): The inventory now checks whether it is full, leaving items in the world and showing a fading on-screen message when there is no room. Items can be dropped from the inventory with Shift+click and reappear in the world in front of the player. Added the absorb life and ice weapon enchantments, with new particle effects, plus four new armor types: brigandine, chainmail, plate armor, and scalemail. Shades now fade out when defeated, and equipping a weapon plays a sound effect.
+- [v0.8.0 - The Enemies Resist](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.8.0): Introduced a second enemy: The Orc, with its own animations, movments, and sounds. Enemies can now have their own unique resistances and weaknesses to weapon enchantments. Added WASD as an alternative to the arrow keys.
+  
 <img width="860" height="428" alt="Screenshot 2026-11-22 191522" src="https://github.com/user-attachments/assets/1e817252-d1e6-490b-ac40-7e4649ac465e" />
 
 
@@ -48,7 +49,8 @@ Note: This is an early prototype. Some features are still under development
 The current version includes:
 - Player movement, attacking, and blocking.
 - A player health system, with a health bar and a game over sequence.
-- The Shade enemy with wandering, player chasing, and attacking AI behavior.
+- Two enemies, the Shade and the Orc, with wandering, player chasing, and attacking AI behavior.
+- Enemy resistances and weaknesses to weapon enchantments.
 - Destructible environmental objects.
 - Sound, animation, and particle effects.
 - An expanded game environment for exploration.
@@ -75,6 +77,9 @@ Please see the release notes for more details.
 
 <img width="555" height="548" alt="Screenshot 2026-11-03 232149" src="https://github.com/user-attachments/assets/8d567035-bafc-4f9b-834b-c47ec7ca41d9" />
 
-
+<br>
 <!--<img width="512" height="256" alt="grassTileset" src="https://github.com/user-attachments/assets/bcd10f96-2dbd-46d9-a8e8-8c8f23c81e88" />-->
-<img width="257" height="292" alt="Screenshot 2026-11-14 230019" src="https://github.com/user-attachments/assets/5bc96ae0-5cdb-4723-aab8-c86cd9ce5770" />
+<img width="257" height="268" alt="Screenshot 2026-11-14 230019 - Copy" src="https://github.com/user-attachments/assets/d014fd47-c53c-4ea4-b814-02c8a2a633b8" />
+
+<img width="265" height="268" alt="Screenshot 2026-12-13 193330" src="https://github.com/user-attachments/assets/b6910666-9ac3-4fed-b10f-812e320122fa" />
+
