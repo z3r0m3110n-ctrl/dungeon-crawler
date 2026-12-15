@@ -12,6 +12,11 @@ var blocking : bool = false
 @onready var cooldown_timer: Timer = $"../../CooldownTimer"
 
 
+
+
+
+
+
 ## What happens when the player enters this State?
 func Enter() -> void:
 	if player.can_block:
@@ -23,6 +28,8 @@ func Enter() -> void:
 		print("block cooldown timer started")
 	else:
 		print("block cooldown timer left: ", cooldown_timer.time_left)
+		Message.show_bottomUI("Block unavailable! You time need to recover.",2.0)
+
 
 
 ## What happens when the player exits this State?
