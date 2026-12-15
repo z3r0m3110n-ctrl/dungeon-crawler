@@ -1,3 +1,4 @@
+# shade.gd
 class_name Shade extends EnemyBase
 
 enum ShadeState  {
@@ -84,7 +85,7 @@ func _physics_process(_delta):
 			attack() 
 			
 			# play a hissing sound if the player is there
-			PlaySound(data.sound)
+			PlaySound(data.attack_sound)
 			in_danger = true # beat the he
 			# wait to see if safe
 			await get_tree().create_timer(0.5).timeout
@@ -103,8 +104,8 @@ func wandering():
 		if randf() < 0.4: # sometimes walk, sometimes idle
 			animation_state = "idle"
 			speed = SPEED_IDLE
-			if randf() < 0.2: # sometimes the shade will make an ugly hiss
-				PlaySound(data.sound)
+			if randf() < 0.3: # sometimes the shade will make an ugly hiss
+				PlaySound(data.default_sound)
 		else:
 			animation_state = "walk"
 			speed = SPEED_WALK * speed_multiplier

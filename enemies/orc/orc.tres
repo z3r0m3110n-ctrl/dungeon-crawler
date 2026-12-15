@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://crybkcj2abm3r"]
 
 [ext_resource type="Script" uid="uid://b71patg4380t" path="res://enemies/scripts/enemy_data.gd" id="1_8syrf"]
+[ext_resource type="AudioStream" uid="uid://fnfrdsxv3xgu" path="res://enemies/audio/orc_default.wav" id="2_1vxos"]
+[ext_resource type="Texture2D" uid="uid://bvycg60xv4cnv" path="res://Tile Maps/particles/blast-brown.png" id="2_85kvx"]
 [ext_resource type="AudioStream" uid="uid://dgjxi0kqiagev" path="res://enemies/audio/orc_attack.wav" id="2_utbgf"]
 
 [resource]
@@ -8,7 +10,9 @@ script = ExtResource("1_8syrf")
 display_name = "Orc"
 min_health = 10
 max_health = 15
-sound = ExtResource("2_utbgf")
+default_sound = ExtResource("2_1vxos")
+attack_sound = ExtResource("2_utbgf")
+default_particle = ExtResource("2_85kvx")
 hit_damage = 7
 inflicts = Array[int]([1])
 weaknesses = Array[int]([1])

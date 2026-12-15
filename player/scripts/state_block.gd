@@ -12,11 +12,6 @@ var blocking : bool = false
 @onready var cooldown_timer: Timer = $"../../CooldownTimer"
 
 
-
-
-
-
-
 ## What happens when the player enters this State?
 func Enter() -> void:
 	if player.can_block:

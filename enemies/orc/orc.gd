@@ -1,3 +1,4 @@
+# orc.gd
 class_name Orc extends EnemyBase
 
 
@@ -24,7 +25,6 @@ var current_facing : Facing = Facing.DOWN
 var in_danger : bool = false
 
 var direction : Vector2 = Vector2.ZERO
-const SPEED_WALK : float = 75.0
 const SPEED_IDLE : float = 0.0
 const SPEED_CHASING : float = 250.0
 
@@ -34,9 +34,10 @@ var animation_state : String = "idle"
 var monster_sight = 500 # This is how far the enemy will see the player.
 var the_prey_is_in_sight : bool = false
 
+var sound_cooldown : int = 200
+var sound_timer : int = 0
 
 @onready var orc_sprite: Sprite2D = $Orc
-
 @onready var attack_timer: Timer = $AttackTimer
 
 func update_direction():
@@ -77,7 +78,7 @@ func _physics_process(_delta):
 		#print("collided_with: ", collided_with.get_collider().name) 
 		if collided_with.get_collider().name == "Player": 
 			attack() 
-			PlaySound(data.sound)
+			PlaySound(data.attack_sound)
 		else: # collided with an object 
 			# TODO: add some kind of unstuck logic
 			current_state = OrcState.IDLE
@@ -86,7 +87,11 @@ func _physics_process(_delta):
 func idling():
 	animation_state = "idle"
 	speed = SPEED_IDLE
-	
+	sound_timer -= 1
+	if sound_timer <= 0:
+		if randf() < 0.2: # sometimes make sound
+			PlaySound(data.default_sound)
+			sound_timer = sound_cooldown
 
 func chasing():
 	animation_state = "walk"

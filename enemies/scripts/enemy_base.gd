@@ -39,7 +39,7 @@ func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) 
 	
 	modulate = Color.WHITE
 	cpu_particles_2d.color = Color.WHITE
-	cpu_particles_2d.texture = load("res://Tile Maps/particles/blast-dark.png")
+	cpu_particles_2d.texture = data.default_particle
 	print("damage effect: ",_damageEffect)
 	
 	if _damageEffect == EffectType.WeaponEnchantmentType.FIRE:
