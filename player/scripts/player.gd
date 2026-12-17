@@ -1,12 +1,17 @@
+# player.gd
 class_name Player extends CharacterBody2D
+# All about the player
 
 var cardinal_direction : Vector2 = Vector2.DOWN
 var direction : Vector2 = Vector2.ZERO
 
 # Player characteristics
+@export var player_level : int = 1
 @export var max_health: int = 100
 var health : int = 100
 var protection: int = 0
+
+var armor : ItemData
 
 # Miscellaneous
 var can_block : bool = true
@@ -86,13 +91,38 @@ func AnimDirection() -> String:
 		return "side"
 
 
-func GetHurt(damage : int) -> void:	
+func GetHurt(damage : int, damage_effect : Array[EffectType.WeaponEnchantmentType] = [], attacker: EnemyBase = null) -> void:	
+	var tween : Tween
 	if state_machine.current_state.name == "Block":
 		damage = 0 # damage is blocked
 		print("Damage blocked")
 	else:
+		# protection is the armor general defense value
+		damage = roundi(damage * (100 - protection) / 100.0)
+		
+		# check for resistances to enemy enchantment damage types
+		if armor and armor.armor_enchantment:
+			if armor.armor_enchantment == EffectType.ArmorEnchantmentType.THORNS:
+				# Reflect 25% damage back
+				if attacker:
+					attacker.TakeDamage(roundi(0.25*damage)) 
+					Message.show_bottomUI(attacker.data.display_name + " damaged by " + armor.CreateShortName(),2.0)
+				
+			if EffectType.WeaponEnchantmentType.FIRE in damage_effect:
+				if  EffectType.GetWeaponResistance(armor.armor_enchantment) == EffectType.WeaponEnchantmentType.FIRE:
+					print("Player resisted burning")
+					Message.show_bottomUI(armor.CreateShortName() + " armor resisted burning",2.0)
+		else:
+			if EffectType.WeaponEnchantmentType.FIRE in damage_effect:
+				print("Player burning")
+				damage += 1 # normal damage amount
+				
+				tween = create_tween()
+				tween.tween_property(self, "modulate", Color.CORAL, 0.2)
+				tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+
 		# show blood particle effect
-		if state_machine.current_state.name != "Die":
+		if state_machine.current_state.name != "Die" and damage > 0:
 			particles.amount = 20 #50
 			particles.scale_amount_min = 0.2
 			particles.scale_amount_max = 0.5
@@ -111,7 +141,8 @@ func GetHurt(damage : int) -> void:
 			particles.damping_max = 0.0;
 			particles.lifetime = 0.6
 			particles.emitting = true
-		damage = roundi(damage * (100 - protection) / 100.0)
+		
+		
 	health  -= damage # lose health if damage is positive, otherwise gain health
 	health = clampi(health, 0, 100)
 	
@@ -132,7 +163,7 @@ func UpdateLimits(bounds : Array[Vector2]) -> void:
 	limit_bottom = int(bounds[1].y)
 
 func NewArmor():
-	var armor = Inventory.get_armor()
+	armor = Inventory.get_armor()
 	if armor:
 		SetProtection(armor.protection)
 	else:

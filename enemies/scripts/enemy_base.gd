@@ -34,22 +34,22 @@ func _ready() -> void:
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
 	
 
-func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) -> void:
+func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE) -> void:
 	var tween : Tween
 	
 	modulate = Color.WHITE
 	cpu_particles_2d.color = Color.WHITE
 	cpu_particles_2d.texture = data.default_particle
-	print("damage effect: ",_damageEffect)
+	print("damage effect: ",damageEffect)
 	
-	if _damageEffect == EffectType.WeaponEnchantmentType.FIRE:
-		if _damageEffect in data.resistances:
+	if damageEffect == EffectType.WeaponEnchantmentType.FIRE:
+		if damageEffect in data.resistances:
 			print(name ," reisted burning")
 		else:
 			print(name ," burning")
 			damage += 1 # normal damage amount
 			cpu_particles_2d.amount = 20
-			if _damageEffect in data.weaknesses:
+			if damageEffect in data.weaknesses:
 				print(name ," weakness to burning")
 				damage += 1 # weakness adds more damage
 				cpu_particles_2d.amount = 50
@@ -57,7 +57,7 @@ func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) 
 			tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
 			tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 			cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
-	elif _damageEffect == EffectType.WeaponEnchantmentType.ABSORBLIFE:
+	elif damageEffect == EffectType.WeaponEnchantmentType.ABSORBLIFE:
 		print("player absorbs health")
 		tween = create_tween()
 		tween.tween_property(self, "modulate", Color.BLUE_VIOLET, 0.2)
@@ -65,13 +65,13 @@ func TakeDamage(damage : int, _damageEffect : EffectType.WeaponEnchantmentType) 
 		cpu_particles_2d.texture = load("res://Tile Maps/particles/absorb-life.png")
 		cpu_particles_2d.amount = 20
 		player.GetHurt(-damage)
-	elif _damageEffect == EffectType.WeaponEnchantmentType.ICE:
-		if _damageEffect in data.resistances:
+	elif damageEffect == EffectType.WeaponEnchantmentType.ICE:
+		if damageEffect in data.resistances:
 			print(name ," reisted freezing")
 		else:
 			print(name ," freezing")
 			damage += 1 # normal damage amount
-			if _damageEffect in data.weaknesses:
+			if damageEffect in data.weaknesses:
 				print(name ,"weakness to freezing")
 				damage += 1 # weakness adds more damage
 				cpu_particles_2d.amount = 50

@@ -12,12 +12,13 @@ func _ready() -> void:
 
 
 func InventoryFull(item: ItemData) -> void:
-	# Show the bottom UI with an inventory full message
+	# Show the inventory full message
 	UIMessage("Inventory full: cannot pick up %s" % item.CreateShortName(), 2.0)
 	
 
 func UIMessage(message : String, duration : float) -> void:
-	# Show the bottom UI with an inventory full message
+	# Show a message on the bottom UI
+	
 	system_message.text = message
 	modulate.a = 1.0   # show the HUD
 	show()

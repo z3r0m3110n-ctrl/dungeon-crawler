@@ -16,6 +16,6 @@ class_name EnemyData extends Resource
 # Combat stats
 @export_group("Combat")
 @export var hit_damage : int = 1 # how much damage the enemy does when it hits the player
-@export var inflicts: Array[EffectType.WeaponEnchantmentType] = []
-@export var weaknesses: Array[EffectType.WeaponEnchantmentType] = []
-@export var resistances: Array[EffectType.WeaponEnchantmentType] = []
+@export var inflicts: Array[EffectType.WeaponEnchantmentType] = [EffectType.WeaponEnchantmentType.NONE]
+@export var weaknesses: Array[EffectType.WeaponEnchantmentType] = [EffectType.WeaponEnchantmentType.NONE]
+@export var resistances: Array[EffectType.WeaponEnchantmentType] = [EffectType.WeaponEnchantmentType.NONE]

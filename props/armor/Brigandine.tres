@@ -13,4 +13,5 @@ type = 1
 equip_slot = 2
 damage = 5
 protection = 8
+armor_enchantment = 2
 metadata/_custom_type_script = "uid://jcmflwpps5kr"

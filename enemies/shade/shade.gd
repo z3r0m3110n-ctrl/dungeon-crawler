@@ -186,7 +186,7 @@ func attack ():
 	
 	#await get_tree().create_timer(1).timeout
 	if player != null and attack_timer.is_stopped(): #don't attack the player if he's dead
-		player.GetHurt(data.hit_damage)
+		player.GetHurt(data.hit_damage, data.inflicts, self)
 		attack_timer.start()
 		
 		

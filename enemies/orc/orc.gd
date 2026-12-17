@@ -130,7 +130,7 @@ func attack ():
 	update_animation()
 	
 	if player != null and attack_timer.is_stopped(): #don't attack the player if he's dead
-		player.GetHurt(data.hit_damage)
+		player.GetHurt(data.hit_damage, data.inflicts, self)
 		attack_timer.start()
 		
 		
