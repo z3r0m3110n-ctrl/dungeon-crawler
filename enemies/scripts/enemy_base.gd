@@ -8,6 +8,7 @@ var health : int = 5
 var player : Node2D
 
 var speed_multiplier : float = 1.0 # speed effect
+var died : bool = false
 
 
 # map limits
@@ -114,6 +115,9 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 		tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 1.0) #fade out
 		await tween.finished
+		if not died:
+			PlayerProgress.add_xp(data.xp_reward)
+			died = true
 		queue_free() # he died
 
 func UpdateLimits(bounds : Array[Vector2]) -> void:

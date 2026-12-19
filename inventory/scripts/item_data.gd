@@ -1,3 +1,4 @@
+# item_data.gd
 class_name ItemData extends Resource
 
 enum ItemType {
@@ -18,33 +19,6 @@ enum EquipSlot {
 	TORSO,
 	HEAD,
 }
-
-#enum WeaponEnchantmentType {
-	#NONE,
-	#FIRE,
-	#ABSORBLIFE,
-	#ICE,
-	#POISON,
-	#CULLING, #instanly kills monsters below level xx
-	#LIGHTNING,
-	#HOLY,
-	#ECLIPSE
-#}
-#
-#enum ArmorEnchantmentType {
-	#NONE,
-	#THORNS, # when damage is dealt to the player, xx% is reflected back to enemies
-	#FIRERES,
-	#ICERES,
-	#LIGHTNINGRES,
-	#HOLYRES,
-	#ECLIPSERES,
-	#POISONRES,
-	#SPEED,
-	#MOREHEALTH,
-	#IRONFIST, # unarmed strikes from the player deal more damage
-	#STEALTH, # monsters have xx% chance of detecting player
-#}
 
 # This is the general information for the item
 @export_multiline var description := ""

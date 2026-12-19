@@ -1,3 +1,4 @@
+# barrel.gd
 class_name Barrel extends Node2D
 
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
@@ -6,6 +7,7 @@ class_name Barrel extends Node2D
 @onready var label: Label = $Label # name label
 
 var barrelbreak = preload("res://props/barrels/barrelbreak.wav")
+const XP_REWARD : int = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,10 +32,12 @@ func TakeDamage(_damage : int, _damage_effect : EffectType.WeaponEnchantmentType
 		]
 		
 		var powerup = load(powerup_scene[randi_range(0, powerup_scene.size() - 1)]).instantiate()
-		
 		# Add the power up to the level
 		get_parent().add_child(powerup)
 		powerup.global_position = global_position
+	
+	# award xp
+	PlayerProgress.add_xp(XP_REWARD)
 	
 	# Destroy the barrel
 	queue_free()

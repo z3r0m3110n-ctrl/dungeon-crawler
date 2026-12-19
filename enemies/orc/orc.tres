@@ -10,6 +10,7 @@ script = ExtResource("1_8syrf")
 display_name = "Orc"
 min_health = 10
 max_health = 15
+xp_reward = 50
 default_sound = ExtResource("2_1vxos")
 attack_sound = ExtResource("2_utbgf")
 default_particle = ExtResource("2_85kvx")

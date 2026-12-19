@@ -25,6 +25,7 @@ LevelManager="*uid://cwvf4nl85se07"
 Inventory="*uid://bjvtmuets30kw"
 EffectType="*uid://bg6fl72ejj8wc"
 Message="*uid://bruaf468cojsf"
+PlayerProgress="*uid://d2fspsglag7gv"
 
 [display]
 

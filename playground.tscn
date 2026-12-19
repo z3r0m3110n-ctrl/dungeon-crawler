@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bt3f1ugqownfv" path="res://props/armor/Chainmail.tscn" id="16_lraom"]
 [ext_resource type="PackedScene" uid="uid://cbn7nyty1svml" path="res://props/weapons/swords/Flamberge.tscn" id="17_pactg"]
 [ext_resource type="PackedScene" uid="uid://cuf1vvsgeqlmh" path="res://props/armor/PlateArmor.tscn" id="18_g64nf"]
+[ext_resource type="Script" uid="uid://c4j6uotyjtogk" path="res://player/scripts/xp_bar.gd" id="18_u2qr3"]
 [ext_resource type="PackedScene" uid="uid://b038tuacktu74" path="res://props/weapons/swords/Scimitar.tscn" id="18_ycdrs"]
 [ext_resource type="PackedScene" uid="uid://b02ygbenfv6wx" path="res://props/weapons/blunt/Mace.tscn" id="19_5m40n"]
 [ext_resource type="PackedScene" uid="uid://dsvh5ii4i0r1y" path="res://enemies/shade/shade.tscn" id="20_2g8h0"]
@@ -12132,6 +12133,7 @@ offset_top = -0.08800125
 offset_right = 223.44
 offset_bottom = 26.911999
 tooltip_text = "Health"
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("6_v7dth")
 theme_override_font_sizes/font_size = 22
@@ -12158,6 +12160,50 @@ offset_right = 245.0
 offset_bottom = 54.0
 theme = SubResource("Theme_4bqqs")
 color = Color(0.8912906, 4.1873755e-06, 8.663535e-07, 1)
+
+[node name="ColorRectXP" type="ColorRect" parent="HUD/Marker2D" unique_id=1567319309]
+visible = false
+z_index = 1
+offset_left = 19.418427
+offset_top = 60.61238
+offset_right = 247.0
+offset_bottom = 89.0
+color = Color(0.008238444, 0.16233438, 0.99373823, 1)
+
+[node name="XPBar" type="ProgressBar" parent="HUD" unique_id=373494015]
+self_modulate = Color(1, 0.83394074, 0.80598885, 1)
+z_index = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.031000001
+anchor_right = 0.030000001
+anchor_bottom = 0.031000001
+offset_left = -3.1514015
+offset_top = 36.215435
+offset_right = 222.8486
+offset_bottom = 63.215435
+tooltip_text = "Health"
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_v7dth")
+theme_override_font_sizes/font_size = 22
+step = 1.0
+value = 100.0
+show_percentage = false
+script = ExtResource("18_u2qr3")
+
+[node name="LevelLabel" type="Label" parent="HUD/XPBar" unique_id=6739808]
+layout_mode = 0
+offset_right = 224.58157
+offset_bottom = 27.387619
+theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_v7dth")
+theme_override_font_sizes/font_size = 22
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BottomUI" type="Control" parent="HUD" unique_id=1286409709]
 visible = false
