@@ -129,7 +129,7 @@ func attack ():
 	animation_state = "attack"
 	update_animation()
 	
-	if player != null and attack_timer.is_stopped(): #don't attack the player if he's dead
+	if player != null and !died and attack_timer.is_stopped(): #don't attack the player if he's dead or you're dead
 		player.GetHurt(data.hit_damage, data.inflicts, self)
 		attack_timer.start()
 		

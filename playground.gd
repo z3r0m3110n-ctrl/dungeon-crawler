@@ -16,7 +16,7 @@ func _ready() -> void:
 	Inventory.item_dropped.connect(DropItem)
 	
 
-func GameOver() -> void:
+func GameOver(_health_pct : int) -> void:
 	if player.state_machine.current_state.name == "Die": # an inglorious defeat
 		print("game over")
 		await get_tree().create_timer(2).timeout # pause before showing game over screen

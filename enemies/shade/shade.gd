@@ -76,7 +76,6 @@ func _physics_process(_delta):
 		#target_position = to_local(player.get_node("Sprite2D").global_position)
 		#queue_redraw()
 
-	# TODO: Check if this is the best way to do this
 	if get_slide_collision_count() > 0: 
 		var collided_with = get_slide_collision(0)
 		#print("collided_with: ", collided_with.get_collider().name) 
@@ -185,7 +184,7 @@ func attack ():
 	update_animation()
 	
 	#await get_tree().create_timer(1).timeout
-	if player != null and attack_timer.is_stopped(): #don't attack the player if he's dead
+	if player != null and !died and attack_timer.is_stopped(): #don't attack the player if he's dead or you're dead
 		player.GetHurt(data.hit_damage, data.inflicts, self)
 		attack_timer.start()
 		

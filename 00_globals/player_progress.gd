@@ -24,7 +24,7 @@ func add_xp(amount : int) -> void:
 		level += 1
 		# show level up message
 		Message.show_bottomUI("Level up!")
-		#print("new level: ", level)
+		print("new level: ", level)
 		# TODO: Add level up sound?
 		level_up.emit(level)
 		xp_update.emit(level_progress_percent())
@@ -32,6 +32,13 @@ func add_xp(amount : int) -> void:
 func xp_to_next_level() -> int:
 	#return (50 * level) # 50 times current level xp needed
 	return roundi((50 * pow((level), 1.3))) # easier to level up at lower levels
-	
+
 func level_progress_percent() -> float:
 	return (float(current_xp)/float(xp_to_next_level())) * 100.0
+	
+func reset() -> void:
+	level = 1
+	total_xp = 0
+	current_xp = 0
+	level_up.emit(level)
+	xp_update.emit(level_progress_percent())

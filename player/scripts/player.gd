@@ -6,15 +6,16 @@ var cardinal_direction : Vector2 = Vector2.DOWN
 var direction : Vector2 = Vector2.ZERO
 
 # Player characteristics
+const BASE_HEALTH = 100
 @export var player_level : int = 1
-@export var max_health: int = 100
-var health : int = 100
+@export var max_health: int = BASE_HEALTH
+var health : int = max_health
+
+# Combat
 var protection: int = 0
-
 var armor : ItemData
-
-# Miscellaneous
 var can_block : bool = true
+var level_attack_bonus = 1
 
 
 # Screen limits
@@ -32,13 +33,14 @@ var limit_bottom : int = 0
 @onready var cooldown_timer: Timer = $CooldownTimer
 
 signal DirectionChanged(new_direction : Vector2)
-signal HealthChanged()
+signal HealthChanged(health_pct : int)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	state_machine.Initialize(self)
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
 	Inventory.armor_changed.connect(NewArmor)
+	PlayerProgress.level_up.connect(LevelUp)
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -144,11 +146,11 @@ func GetHurt(damage : int, damage_effect : Array[EffectType.WeaponEnchantmentTyp
 		
 		
 	health  -= damage # lose health if damage is positive, otherwise gain health
-	health = clampi(health, 0, 100)
+	health = clampi(health, 0, max_health)
 	
 	
-	print ("PlayerHealth: ", health)
-	HealthChanged.emit()
+	print ("Player Max Health: ", max_health, ", Current Health: ", health)
+	HealthChanged.emit(HealthPercentage())
 	
 	
 func SetWeaponBonusDamage(damage : int) -> void:
@@ -175,3 +177,15 @@ func SetProtection(p : int) -> void:
 func _on_cooldown_timer_timeout():
 	can_block = true
 	print("block cooldown timer over")
+
+func HealthPercentage() -> float:
+	return round(100.0*float(health)/float(max_health))
+	
+func LevelUp(new_level : int) -> void:
+	# Add to the total health and fill the health up
+	max_health = BASE_HEALTH + 10*new_level
+	health = max_health
+	# Update base damage
+	SetWeaponBonusDamage(new_level)
+	#print("player level up called")
+	HealthChanged.emit(HealthPercentage())
