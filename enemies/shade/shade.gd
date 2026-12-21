@@ -29,10 +29,11 @@ var speed : float = 0.0
 var thug_wannabe : int = 10 # time in the same direction 
 var random_direction : int = 1
 var animation_state : String = "idle"
+var aim_counter : int = 0
 
 var burn_time : float = 0.0
 
-var monster_sight = 400 #300 # This is how far the enemy will see the player.
+var monster_sight = randf_range(380,410) # This is how far the enemy will see the player.
 var the_prey_is_in_sight : bool = false
 
 var target_position = Vector2.ZERO # drawing debug line
@@ -135,29 +136,33 @@ func chasing():
 	speed = SPEED_CHASING * speed_multiplier
 	
 	direction = global_position.direction_to(player.get_node("Sprite2D").global_position)
-	#print("direction: ", direction)
 	
 	if abs(direction.y) > abs(direction.x) * 1.1: # mostly moving up or down
 		if direction.y < 0: 
 			#print("chasing up")
 			current_facing = Facing.UP
-			update_animation()
+			#update_animation()
 		else: 
 			#print("chasing down")
 			current_facing = Facing.DOWN
-			update_animation()
+			#update_animation()
 
 	if abs(direction.x) > abs(direction.y) * 1.1: # moving left or right
 		if direction.x < 0: 
 			#print("chasing left")
 			current_facing = Facing.LEFT
-			update_animation()
+			#update_animation()
 
 		else: 
 			#print("chasing right")
 			current_facing = Facing.RIGHT
-			update_animation()
-				
+			#update_animation()
+	
+	if aim_counter <= 0:
+		aim_counter = randi_range(1,20)
+		update_animation()
+	else:
+		aim_counter -= 1
 				
 #func _draw():
 	## Figure out what is going on with the movement

@@ -104,8 +104,8 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 		print(name ," health: ", health)
 		
 		# make the particles explode
-		cpu_particles_2d.scale_amount_min = 0.2
-		cpu_particles_2d.scale_amount_max = 1.0
+		cpu_particles_2d.scale_amount_min = 0.5
+		cpu_particles_2d.scale_amount_max = 1.1
 		cpu_particles_2d.gravity = Vector2.ZERO
 		cpu_particles_2d.one_shot = true
 		cpu_particles_2d.explosiveness = 1.0
