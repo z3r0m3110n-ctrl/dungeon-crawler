@@ -16,8 +16,8 @@ enum ItemType {
 enum EquipSlot {
 	NONE,
 	MAIN_HAND,
-	TORSO,
-	HEAD,
+	TORSO
+	#HEAD,
 }
 
 # This is the general information for the item
@@ -28,6 +28,7 @@ enum EquipSlot {
 @export_file("*.tscn") var scene : String # the scene for this item
 @export var type : ItemType = ItemType.GENERAL
 @export var equip_slot: EquipSlot = EquipSlot.NONE
+@export var min_level : int = 0 # the minimum level at which this item is available
 
 # How items in a stack?
 @export var max_stack : int = 1
@@ -105,7 +106,7 @@ func CreateTooltip() -> String:
 					st = "Winged %s\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer can move faster"
 				EffectType.ArmorEnchantmentType.MOREHEALTH:
-					st = "Reptilitan %s\nProtection: %s" % [display_name, protection]
+					st = "Reptilian %s\nProtection: %s" % [display_name, protection]
 					st += "\nPlayer has more health"
 				EffectType.ArmorEnchantmentType.IRONFIST:
 					st = "%s of the Brawler\nProtection: %s" % [display_name, protection]

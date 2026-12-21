@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://fnfrdsxv3xgu" path="res://enemies/audio/orc_default.wav" id="2_1vxos"]
 [ext_resource type="Texture2D" uid="uid://bvycg60xv4cnv" path="res://Tile Maps/particles/blast-brown.png" id="2_85kvx"]
 [ext_resource type="AudioStream" uid="uid://dgjxi0kqiagev" path="res://enemies/audio/orc_attack.wav" id="2_utbgf"]
+[ext_resource type="Resource" uid="uid://b6o50nu5bs0kt" path="res://enemies/orc/orc_loot.tres" id="4_htwhm"]
 
 [resource]
 script = ExtResource("1_8syrf")
@@ -11,6 +12,7 @@ display_name = "Orc"
 min_health = 10
 max_health = 15
 xp_reward = 50
+loot_table = ExtResource("4_htwhm")
 default_sound = ExtResource("2_1vxos")
 attack_sound = ExtResource("2_utbgf")
 default_particle = ExtResource("2_85kvx")

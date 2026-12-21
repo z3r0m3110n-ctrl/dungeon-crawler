@@ -25,7 +25,7 @@ enum ArmorEnchantmentType {
 	SPEED,
 	MOREHEALTH,
 	IRONFIST, # unarmed strikes from the player deal more damage
-	STEALTH, # monsters have xx% chance of detecting player
+	STEALTH # monsters have xx% chance of detecting player
 }
 
 func GetWeaponResistance(armor : ArmorEnchantmentType) -> WeaponEnchantmentType:

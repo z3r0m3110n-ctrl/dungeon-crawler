@@ -11,6 +11,7 @@ icon = ExtResource("1_4jdvt")
 scene = "uid://5mvj1jj11u5r"
 type = 1
 equip_slot = 2
+min_level = 22
 damage = 5
 protection = 18
 metadata/_custom_type_script = "uid://jcmflwpps5kr"

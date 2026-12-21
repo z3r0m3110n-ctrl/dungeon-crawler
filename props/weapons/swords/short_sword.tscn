@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b05r6nt4s4aky" path="res://props/scripts/pickable.gd" id="1_cewbv"]
 [ext_resource type="Resource" uid="uid://ctt6kwdlfeffn" path="res://props/weapons/swords/short_sword.tres" id="2_cewbv"]
+[ext_resource type="Texture2D" uid="uid://4w1jemubiy23" path="res://props/sprites/Sword01.png" id="3_cewbv"]
 [ext_resource type="Texture2D" uid="uid://5fdtduat7nfi" path="res://props/sprites/shadow.png" id="3_o4425"]
-[ext_resource type="Texture2D" uid="uid://cfxnfm71q0dtr" path="res://props/sprites/Sword02.png" id="3_sfw8p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfw8p"]
 size = Vector2(122.5, 68)
@@ -14,7 +14,7 @@ item = ExtResource("2_cewbv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1129702706]
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("3_sfw8p")
+texture = ExtResource("3_cewbv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253261782]
 position = Vector2(-1, 22)

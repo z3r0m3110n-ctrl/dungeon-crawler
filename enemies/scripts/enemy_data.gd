@@ -7,6 +7,7 @@ class_name EnemyData extends Resource
 @export var min_health : int = 1
 @export var max_health : int = 5
 @export var xp_reward : int = 20
+@export var loot_table : LootTable
 
 # Effects
 @export_group("Effects")

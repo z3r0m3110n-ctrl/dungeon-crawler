@@ -11,6 +11,7 @@ icon = ExtResource("1_rgbw4")
 scene = "uid://cj0130q31167o"
 type = 1
 equip_slot = 2
+min_level = 9
 damage = 5
 protection = 8
 armor_enchantment = 2

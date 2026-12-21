@@ -4,12 +4,14 @@
 [ext_resource type="AudioStream" uid="uid://btsq3mg7edt4l" path="res://enemies/audio/shade_attack.wav" id="1_d4454"]
 [ext_resource type="AudioStream" uid="uid://dcmijanwup126" path="res://enemies/audio/shade_default.wav" id="2_3ldii"]
 [ext_resource type="Texture2D" uid="uid://dkkme3hko2n5a" path="res://Tile Maps/particles/blast-dark.png" id="2_nrbon"]
+[ext_resource type="Resource" uid="uid://obkcsvs1au44" path="res://enemies/shade/shade_loot.tres" id="4_nrbon"]
 
 [resource]
 script = ExtResource("1_3mdgv")
 display_name = "Shade"
 min_health = 7
 max_health = 10
+loot_table = ExtResource("4_nrbon")
 default_sound = ExtResource("2_3ldii")
 attack_sound = ExtResource("1_d4454")
 default_particle = ExtResource("2_nrbon")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://b6o50nu5bs0kt"]
+
+[ext_resource type="Script" uid="uid://jcmflwpps5kr" path="res://inventory/scripts/item_data.gd" id="1_oo3wp"]
+[ext_resource type="Resource" uid="uid://bukmaubqe5l8q" path="res://props/armor/Brigandine.tres" id="2_8q7fm"]
+[ext_resource type="Script" uid="uid://x1yiriwl33mr" path="res://loot/loot_table.gd" id="2_vjdhe"]
+[ext_resource type="Resource" uid="uid://crdlrjg71oirn" path="res://props/armor/Chainmail.tres" id="3_kl62p"]
+[ext_resource type="Resource" uid="uid://ct1dmoatnin7d" path="res://props/armor/LeatherArmor.tres" id="4_fheua"]
+[ext_resource type="Resource" uid="uid://be1uj0evlkwf8" path="res://props/armor/PlateArmor.tres" id="5_jwwj8"]
+[ext_resource type="Resource" uid="uid://c4o7uow0niwc0" path="res://props/armor/Scalemail.tres" id="6_lsaip"]
+[ext_resource type="Resource" uid="uid://bb50lassqh4kt" path="res://props/weapons/Axes/Broadaxe.tres" id="7_lxgkd"]
+[ext_resource type="Resource" uid="uid://1m8x7r6ta4sp" path="res://props/weapons/blunt/Flange.tres" id="8_kr0rw"]
+[ext_resource type="Resource" uid="uid://csnqdp2sb7c53" path="res://props/weapons/blunt/Hammer.tres" id="9_48c8g"]
+[ext_resource type="Resource" uid="uid://dwou60gi8i34i" path="res://props/weapons/blunt/Mace.tres" id="10_wgfnu"]
+[ext_resource type="Resource" uid="uid://dp6hjde4075ja" path="res://props/weapons/spears/glaive.tres" id="11_j4iba"]
+[ext_resource type="Resource" uid="uid://c55pn1qnv6cx1" path="res://props/weapons/swords/Flamberge.tres" id="12_n8kln"]
+[ext_resource type="Resource" uid="uid://dmdrelj2nbqoj" path="res://props/weapons/swords/Scimitar.tres" id="13_s27n5"]
+[ext_resource type="Resource" uid="uid://ctt6kwdlfeffn" path="res://props/weapons/swords/short_sword.tres" id="14_i4gxn"]
+
+[resource]
+script = ExtResource("2_vjdhe")
+drop_probability = 1.0
+entries = Array[ExtResource("1_oo3wp")]([ExtResource("2_8q7fm"), ExtResource("3_kl62p"), ExtResource("4_fheua"), ExtResource("5_jwwj8"), ExtResource("6_lsaip"), ExtResource("7_lxgkd"), ExtResource("8_kr0rw"), ExtResource("9_48c8g"), ExtResource("10_wgfnu"), ExtResource("11_j4iba"), ExtResource("12_n8kln"), ExtResource("13_s27n5"), ExtResource("14_i4gxn")])
+metadata/_custom_type_script = "uid://x1yiriwl33mr"
