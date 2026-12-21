@@ -3,8 +3,9 @@
 Welcome to my first game! This is work-in-progress dungeon crawler RPG built with the Godot Engine. This project is an opportunity to develop my skills in game development, programming, pixel art, animation, and level design while gradually building a functional 2D dungeon crawler RPG. 
 
 Thanks for checking out the project. More updates will follow as development continues. Your feedback is always appreciated!
+<img width="1124" height="619" alt="week9" src="https://github.com/user-attachments/assets/30742565-b85d-4c7d-bcad-9cf2cda8b01b" />
 
-<img width="1124" height="619" alt="dungeonCrawlerMainWk4" src="https://github.com/user-attachments/assets/ee2c5518-ec58-4ec6-9224-15eecc663ec4" />
+<!-- <img width="1124" height="619" alt="dungeonCrawlerMainWk4" src="https://github.com/user-attachments/assets/ee2c5518-ec58-4ec6-9224-15eecc663ec4" />-->
 
 
 
@@ -40,6 +41,7 @@ Note: This is an early prototype. Some features are still under development
 - [v0.6.0 - Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.6.0): Added weapon stats that change the damage you deal, new weapons, and an armor system that reduces incoming damage by a percentage. The player can now block with the shield using the B key, with a cooldown to keep blocking balanced. Introduced the first magical enchantment, fire, which adds extra damage and burning particle effects. Item tooltips now show damage and enchantments, with enchanted items having unique names.
 - [v0.7.0 - Weapons, Armor, Blocking & Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.7.0): The inventory now checks whether it is full, leaving items in the world and showing a fading on-screen message when there is no room. Items can be dropped from the inventory with Shift+click and reappear in the world in front of the player. Added the absorb life and ice weapon enchantments, with new particle effects, plus four new armor types: brigandine, chainmail, plate armor, and scalemail. Shades now fade out when defeated, and equipping a weapon plays a sound effect.
 - [v0.8.0 - The Enemies Resist](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.8.0): Introduced a second enemy: The Orc, with its own animations, movments, and sounds. Enemies can now have their own unique resistances and weaknesses to weapon enchantments. Added WASD as an alternative to the arrow keys.
+- [v0.9.0 - Levelling, Loot & Armor Enchantments Update](https://github.com/z3r0m3110n-ctrl/dungeon-crawler/releases/tag/v0.9.0): A levelling system advances the player as they kill more monsters. Defeating enemies and destroying barrels earns XP, shown on a new XP bar, and levelling up increases your health and damage. Enemies now drop loot based on your level. Introduced the first armor enchantments, fire resistance and thorns. 
   
 <img width="860" height="428" alt="Screenshot 2026-11-22 191522" src="https://github.com/user-attachments/assets/1e817252-d1e6-490b-ac40-7e4649ac465e" />
 
@@ -49,17 +51,18 @@ Note: This is an early prototype. Some features are still under development
 The current version includes:
 - Player movement, attacking, and blocking.
 - A player health system, with a health bar and a game over sequence.
+- A levelling system, with XP earned from defeating enemies, an XP bar, and increased health and damage as you level up.
 - Two enemies, the Shade and the Orc, with wandering, player chasing, and attacking AI behavior.
+- Level-based loot drops from enemies.
 - Enemy resistances and weaknesses to weapon enchantments.
 - Destructible environmental objects.
 - Sound, animation, and particle effects.
 - An expanded game environment for exploration.
 - Health potions that restore player health, as well as damage-boosting power-ups that increase weapon damage.
-- An inventory system where you can collect, equip, and drop items, with a fading on-screen message when your inventory is full.
-- Item tooltips showing damage, enchantments, and enchantment-based item names.
+- An inventory system where you can collect, equip, and drop items.
 - Multiple equippable weapons, each with its own name, look, and damage stats.
 - Several equippable armor types, including brigandine, chainmail, plate armor, and scalemail, which reduce the damage the player takes.
-- Item enchantments, including the fire, absorb life, and ice weapon enchantments.
+- Item enchantments, including the fire, absorb life, and ice weapon enchantments, and the fire resistance and thorns armor enchantments.
 
 Please see the release notes for more details.
 
