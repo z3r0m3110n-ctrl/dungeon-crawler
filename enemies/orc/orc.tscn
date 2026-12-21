@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://cuvln21qrodb4" path="res://enemies/sprites/Orc_Walk_270.png" id="18_0waai"]
 [ext_resource type="Texture2D" uid="uid://cxkrh5de26ees" path="res://enemies/sprites/Orc_Walk_045.png" id="21_1vn2k"]
 [ext_resource type="Texture2D" uid="uid://pihx8tciqven" path="res://enemies/sprites/Orc_Walk_315.png" id="26_2t8t6"]
+[ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="30_4dvh6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i0osc"]
 size = Vector2(72, 111)
@@ -1418,3 +1419,15 @@ stream = ExtResource("7_3xcl2")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1760056642]
 one_shot = true
+
+[node name="Healthbar" type="ProgressBar" parent="." unique_id=1312640828]
+offset_left = -53.0
+offset_top = -103.0
+offset_right = 41.2632
+offset_bottom = -76.0
+tooltip_text = "Orc Health"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("30_4dvh6")
+theme_override_font_sizes/font_size = 22
+step = 1.0
+rounded = true

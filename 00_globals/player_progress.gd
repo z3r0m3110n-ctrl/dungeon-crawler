@@ -15,7 +15,7 @@ func add_xp(amount : int) -> void:
 	
 	# check for level up
 	print("current_xp: ", current_xp)
-	print("xp needed: ", xp_to_next_level())
+	#print("xp needed: ", xp_to_next_level())
 	xp_update.emit(level_progress_percent())
 	
 	#if current_xp >= xp_to_next_level():

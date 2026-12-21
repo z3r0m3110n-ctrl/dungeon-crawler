@@ -4,7 +4,7 @@ class_name EnemyBase extends CharacterBody2D
 
 @export var data : EnemyData # data resource defined in enemy_data.gd
 
-
+var health_range: int = 5
 var health : int = 5
 var player : Node2D
 
@@ -23,9 +23,20 @@ var limit_bottom : int = 0
 @onready var hit_box: HitBox = $HitBox
 @onready var tilemap: LevelTileMap = $"../../Environment/Grass"
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var healthbar: ProgressBar = $Healthbar
 
 func _ready() -> void:
-	health = randi_range(data.min_health,data.max_health) # set random amount of health
+	health_range = randi_range(data.min_health,data.max_health) # set random amount of health
+	health = health_range
+	healthbar.value = roundi(100.0*float(health)/float(health_range))
+	healthbar.visible = false
+	
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color("b20000ff")
+
+	healthbar.add_theme_stylebox_override("background", style)
+
+
 	$HitBox.Damaged.connect(TakeDamage)
 	animation_player.play("idle_down")
 	
@@ -38,7 +49,7 @@ func _ready() -> void:
 
 func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE) -> void:
 	var tween : Tween
-	
+	healthbar.visible = true
 	if !died:
 		modulate = Color.WHITE
 		cpu_particles_2d.color = Color.WHITE
@@ -89,6 +100,7 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 			
 		# apply damage to health
 		health -= damage
+		healthbar.value = roundi(100.0*float(health)/float(health_range))
 		print(name ," health: ", health)
 		
 		# make the particles explode

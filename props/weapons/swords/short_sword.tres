@@ -13,5 +13,4 @@ type = 0
 equip_slot = 1
 min_level = 1
 damage = 2
-weapon_enchantment = 3
 metadata/_custom_type_script = "uid://jcmflwpps5kr"
