@@ -84,5 +84,6 @@ Please see the release notes for more details.
 <!--<img width="512" height="256" alt="grassTileset" src="https://github.com/user-attachments/assets/bcd10f96-2dbd-46d9-a8e8-8c8f23c81e88" />-->
 <img width="257" height="268" alt="Screenshot 2026-11-14 230019 - Copy" src="https://github.com/user-attachments/assets/d014fd47-c53c-4ea4-b814-02c8a2a633b8" />
 
-<img width="265" height="268" alt="Screenshot 2026-12-13 193330" src="https://github.com/user-attachments/assets/b6910666-9ac3-4fed-b10f-812e320122fa" />
+<!--<img width="265" height="268" alt="Screenshot 2026-12-13 193330" src="https://github.com/user-attachments/assets/b6910666-9ac3-4fed-b10f-812e320122fa" />-->
+<img width="265" height="268" alt="Screenshot 2026-12-20 194627 - Copy" src="https://github.com/user-attachments/assets/199494cf-f125-4f1a-a2eb-51282b02e8f2" />
 
