@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://6vo3su65jkff" path="res://enemies/sprites/Shade_Walk.png" id="4_3amuy"]
 [ext_resource type="Texture2D" uid="uid://dkkme3hko2n5a" path="res://Tile Maps/particles/blast-dark.png" id="5_st52h"]
 [ext_resource type="AudioStream" uid="uid://c6nksswe8k06x" path="res://enemies/audio/hiss.wav" id="6_st52h"]
-[ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="8_l5435"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i0osc"]
 size = Vector2(50, 92)
@@ -268,13 +267,21 @@ stream = ExtResource("6_st52h")
 one_shot = true
 
 [node name="Healthbar" type="ProgressBar" parent="." unique_id=501134793]
-offset_left = -44.363586
-offset_top = -94.5455
-offset_right = 49.899612
-offset_bottom = -67.5455
+offset_left = -47.0
+offset_top = -119.0
+offset_right = 47.2632
+offset_bottom = -92.0
 tooltip_text = "Orc Health"
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("8_l5435")
-theme_override_font_sizes/font_size = 22
 step = 1.0
 rounded = true
+
+[node name="Label" type="Label" parent="." unique_id=1801449062]
+offset_left = -48.0
+offset_top = -92.0
+offset_right = 50.0
+offset_bottom = -69.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.45882353)
+text = "Shade"
+horizontal_alignment = 1
+vertical_alignment = 1
