@@ -15,7 +15,6 @@ var health : int = max_health
 var protection: int = 0
 var armor : ItemData
 var can_block : bool = true
-var level_attack_bonus = 1
 
 
 # Screen limits
@@ -181,11 +180,11 @@ func _on_cooldown_timer_timeout():
 func HealthPercentage() -> float:
 	return round(100.0*float(health)/float(max_health))
 	
-func LevelUp(new_level : int) -> void:
+func LevelUp(_new_level : int) -> void:
 	# Add to the total health and fill the health up
-	max_health = BASE_HEALTH + 10*new_level
+	# = BASE_HEALTH + 10*new_level
 	health = max_health
 	# Update base damage
-	SetWeaponBonusDamage(new_level)
+	#SetWeaponBonusDamage(new_level)
 	#print("player level up called")
 	HealthChanged.emit(HealthPercentage())

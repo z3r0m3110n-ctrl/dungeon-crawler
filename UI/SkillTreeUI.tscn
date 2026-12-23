@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cxpad68w24td5"]
+
+[ext_resource type="Texture2D" uid="uid://iqu3djjgxugn" path="res://Tile Maps/Sprites/skill-tree-background.png" id="1_0ba0b"]
+[ext_resource type="Script" uid="uid://d31usnp58u2si" path="res://UI/skill_tree_ui.gd" id="1_k5ogx"]
+[ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="3_1wdnt"]
+[ext_resource type="Texture2D" uid="uid://dmki0hjvj7ers" path="res://Tile Maps/Sprites/icon-exit.png" id="3_kk0km"]
+
+[node name="SkillTreeUi" type="CanvasLayer" unique_id=1152180706]
+process_mode = 3
+script = ExtResource("1_k5ogx")
+
+[node name="SkillTreePanel" type="Panel" parent="." unique_id=1652427680]
+custom_minimum_size = Vector2(1152, 648)
+offset_top = -2.0
+offset_right = 500.0
+offset_bottom = 298.0
+
+[node name="TextureRect" type="TextureRect" parent="SkillTreePanel" unique_id=669154286]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 650.0
+texture = ExtResource("1_0ba0b")
+
+[node name="Title" type="Label" parent="SkillTreePanel" unique_id=51881271]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 1144.0
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("3_1wdnt")
+theme_override_font_sizes/font_size = 35
+text = "Skill Tree"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="SkillTreePanel" unique_id=197315154]
+layout_mode = 0
+offset_left = 765.02
+offset_top = 30.960007
+offset_right = 1123.02
+offset_bottom = 157.96002
+text = "SKILL TREE
+Select an available skill
+How to exit?"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="SkillTreePanel" unique_id=1365720434]
+layout_mode = 0
+offset_left = 1090.1233
+offset_top = 21.953491
+offset_right = 1130.1233
+offset_bottom = 61.95349
+tooltip_text = "Close"
+icon = ExtResource("3_kk0km")

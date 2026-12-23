@@ -7,6 +7,7 @@ const DEFAULT_DAMAGE_EFFECT : EffectType.WeaponEnchantmentType = EffectType.Weap
 
 @export var damage : int = 0
 @export var damageEffect : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE
+var bonus_damage : int = 0
 
 #var max_damage : int = 3
 
@@ -20,15 +21,14 @@ func _ready() -> void:
 func AreaEntered(a : Area2D) -> void:
 	if a is HitBox:
 		print("Weapon damage: ", damage)
-		a.TakeDamage(damage, damageEffect)
+		a.TakeDamage(damage + bonus_damage, damageEffect)
 
 func SetDamage(d : int) -> void:
 	damage = d
 	#clampi(damage, 0, max_damage)
 
 func SetBonusDamage(d : int) -> void:
-	damage += d
-
+	bonus_damage = d
 
 func SetDamageEffect(enchant : EffectType.WeaponEnchantmentType) -> void:
 	damageEffect = enchant

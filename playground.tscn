@@ -12,12 +12,14 @@
 [ext_resource type="Texture2D" uid="uid://dsa1rhav8jx4j" path="res://Tile Maps/Sprites/forest.png" id="10_pio1y"]
 [ext_resource type="Script" uid="uid://pji1tfsodtfi" path="res://UI/bottom_ui.gd" id="12_2yo0f"]
 [ext_resource type="Texture2D" uid="uid://dorf4kllu2u6h" path="res://Tile Maps/Sprites/system-background.png" id="12_vnugj"]
+[ext_resource type="PackedScene" uid="uid://cxpad68w24td5" path="res://UI/SkillTreeUI.tscn" id="13_vnugj"]
 [ext_resource type="PackedScene" uid="uid://cd53dgcrgpcqy" path="res://UI/InventoryUI.tscn" id="14_f7pug"]
 [ext_resource type="PackedScene" uid="uid://cj0130q31167o" path="res://props/armor/Brigandine.tscn" id="15_2yo0f"]
 [ext_resource type="PackedScene" uid="uid://q5fsl8ims4f7" path="res://props/HealthPotion/HealthPotion.tscn" id="16_dk0co"]
 [ext_resource type="PackedScene" uid="uid://bt3f1ugqownfv" path="res://props/armor/Chainmail.tscn" id="16_lraom"]
 [ext_resource type="PackedScene" uid="uid://cbn7nyty1svml" path="res://props/weapons/swords/Flamberge.tscn" id="17_pactg"]
 [ext_resource type="Script" uid="uid://c4j6uotyjtogk" path="res://player/scripts/xp_bar.gd" id="18_u2qr3"]
+[ext_resource type="Script" uid="uid://dggxrg26q8b8h" path="res://UI/level_up_button.gd" id="18_vnugj"]
 [ext_resource type="PackedScene" uid="uid://b038tuacktu74" path="res://props/weapons/swords/Scimitar.tscn" id="18_ycdrs"]
 [ext_resource type="PackedScene" uid="uid://b02ygbenfv6wx" path="res://props/weapons/blunt/Mace.tscn" id="19_5m40n"]
 [ext_resource type="PackedScene" uid="uid://dsvh5ii4i0r1y" path="res://enemies/shade/shade.tscn" id="20_2g8h0"]
@@ -12120,6 +12122,9 @@ position = Vector2(3645.0115, 605.08875)
 [node name="InventoryUi" parent="UI" unique_id=1316620308 instance=ExtResource("14_f7pug")]
 visible = false
 
+[node name="SkillTreeUi" parent="UI" unique_id=1152180706 instance=ExtResource("13_vnugj")]
+visible = false
+
 [node name="GameOver" parent="UI" unique_id=17394312 instance=ExtResource("10_h1jm5")]
 visible = false
 
@@ -12209,6 +12214,27 @@ theme_override_font_sizes/font_size = 22
 text = "Level 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Buttons" type="Control" parent="HUD" unique_id=1654409284]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1003.24866
+offset_top = 15.437256
+offset_right = 1128.5308
+offset_bottom = 61.64801
+
+[node name="LevelUpButton" type="Button" parent="HUD/Buttons" unique_id=266796008]
+layout_mode = 0
+offset_left = -2.0490112
+offset_top = -0.6830139
+offset_right = 121.012146
+offset_bottom = 43.427124
+tooltip_text = "Choose level up perks"
+theme_override_fonts/font = ExtResource("6_v7dth")
+theme_override_font_sizes/font_size = 26
+disabled = true
+text = "Level Up"
+script = ExtResource("18_vnugj")
 
 [node name="BottomUI" type="Control" parent="HUD" unique_id=1286409709]
 visible = false

@@ -22,8 +22,7 @@ func add_xp(amount : int) -> void:
 	while current_xp >= xp_to_next_level(): # can have more than one level up at a time
 		current_xp -= xp_to_next_level()
 		level += 1
-		# show level up message
-		Message.show_bottomUI("Level up!")
+
 		print("new level: ", level)
 		# TODO: Add level up sound?
 		level_up.emit(level)
