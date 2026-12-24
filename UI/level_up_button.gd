@@ -5,13 +5,11 @@ extends Button
 @onready var hud: CanvasLayer = $"../.."
 
 
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visible = false
 	disabled = true
-	PlayerProgress.level_up.connect(NewLevelAvailable)
+	PlayerProgress.levels_pending_changed.connect(NewLevelAvailable)
 	
 	# set button style
 	var style = StyleBoxFlat.new()
@@ -42,13 +40,23 @@ func _ready() -> void:
 	# Apply styles
 	add_theme_stylebox_override("normal", style)
 	add_theme_stylebox_override("hover", hover_style)
+	add_theme_stylebox_override("pressed", hover_style)
 	
 	pressed.connect(OpenSkillTree)
 	
-func NewLevelAvailable(_new_level : int) -> void:
+func NewLevelAvailable(num_levels : int) -> void:
 	# enable and show the level up button
-	visible = true
-	disabled = false
+	if num_levels >= 1:
+		visible = true
+		disabled = false
+		text = "Level Up"
+		
+		if num_levels > 1:
+			text += " +" + str(num_levels)
+	else:
+		visible = false
+		disabled = true
+	
 
 func OpenSkillTree() -> void:
 	skill_tree_ui.show()

@@ -18,6 +18,5 @@
 
 [resource]
 script = ExtResource("15_rtanp")
-drop_probability = 0.5
 entries = Array[ExtResource("1_acmws")]([ExtResource("2_jnt82"), ExtResource("3_vhrwu"), ExtResource("4_sfbgi"), ExtResource("5_m0qpq"), ExtResource("6_cwg2a"), ExtResource("7_6kw5y"), ExtResource("8_ratxb"), ExtResource("9_3rw6d"), ExtResource("10_ptrt7"), ExtResource("11_xvess"), ExtResource("12_lrsvp"), ExtResource("13_cilyu"), ExtResource("14_y3qh6")])
 metadata/_custom_type_script = "uid://x1yiriwl33mr"

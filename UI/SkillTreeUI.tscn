@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://d31usnp58u2si" path="res://UI/skill_tree_ui.gd" id="1_k5ogx"]
 [ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="3_1wdnt"]
 [ext_resource type="Texture2D" uid="uid://dmki0hjvj7ers" path="res://Tile Maps/Sprites/icon-exit.png" id="3_kk0km"]
+[ext_resource type="Script" uid="uid://doshfplfdjpvx" path="res://UI/skill_button.gd" id="5_8qfy8"]
+[ext_resource type="Resource" uid="uid://bmnqu4jxyocca" path="res://skills/rend_skill.tres" id="6_4l72f"]
 
 [node name="SkillTreeUi" type="CanvasLayer" unique_id=1152180706]
 process_mode = 3
@@ -34,6 +36,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Help" type="Label" parent="SkillTreePanel" unique_id=197315154]
+visible = false
 layout_mode = 0
 offset_left = 765.02
 offset_top = 30.960007
@@ -44,11 +47,31 @@ Select an available skill
 How to exit?"
 horizontal_alignment = 1
 
+[node name="Number" type="Label" parent="SkillTreePanel" unique_id=564255695]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 71.431984
+offset_right = 1115.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 21
+text = "Choose x skills"
+horizontal_alignment = 1
+
 [node name="CloseButton" type="Button" parent="SkillTreePanel" unique_id=1365720434]
 layout_mode = 0
-offset_left = 1090.1233
-offset_top = 21.953491
-offset_right = 1130.1233
-offset_bottom = 61.95349
+offset_left = 1076.0
+offset_top = 23.0
+offset_right = 1129.0
+offset_bottom = 76.0
 tooltip_text = "Close"
 icon = ExtResource("3_kk0km")
+
+[node name="RendButton" type="Button" parent="SkillTreePanel" unique_id=79231233]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 556.0
+offset_right = 607.0
+offset_bottom = 622.0
+tooltip_text = "Rend: Extra damage makes the enemy bleed"
+script = ExtResource("5_8qfy8")
+skill = ExtResource("6_4l72f")

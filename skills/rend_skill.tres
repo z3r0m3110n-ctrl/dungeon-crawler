@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bmnqu4jxyocca"]
+
+[ext_resource type="Script" uid="uid://dw03s73li2qy3" path="res://skills/skill_data.gd" id="1_5sscr"]
+
+[resource]
+script = ExtResource("1_5sscr")
+id = "RendSkill"
+display_name = "Rend"
+description = "Extra damage makes the enemy bleed"
+status = 1
+metadata/_custom_type_script = "uid://dw03s73li2qy3"

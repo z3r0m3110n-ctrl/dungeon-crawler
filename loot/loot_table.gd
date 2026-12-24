@@ -13,12 +13,11 @@ func ChooseItem(level : int) -> ItemData:
 	# find the items that match the player's level	
 	var available = entries.filter(func(item) : return item.min_level <= level )
 	
-	
 	if available.is_empty():
 		return null
+	
 	# choose one of the available items
 	#print("available loot: ", available)
-	
 	# TODO: Add possibility of random enchantment to dropped item
 	return (available[randi_range(0, available.size()-1)])
 	
