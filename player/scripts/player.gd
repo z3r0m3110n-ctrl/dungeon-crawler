@@ -182,9 +182,7 @@ func HealthPercentage() -> float:
 	
 func LevelUp(_new_level : int) -> void:
 	# Add to the total health and fill the health up
-	# = BASE_HEALTH + 10*new_level
+	max_health = BASE_HEALTH + 10*_new_level
 	health = max_health
-	# Update base damage
-	#SetWeaponBonusDamage(new_level)
 	#print("player level up called")
 	HealthChanged.emit(HealthPercentage())

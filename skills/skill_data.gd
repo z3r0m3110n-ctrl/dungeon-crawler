@@ -11,4 +11,4 @@ enum SkillStatus {
 @export var display_name : String # the display name
 @export_multiline var description = ""
 @export var status : SkillStatus = SkillStatus.LOCKED
-@export var prerequisite : SkillData = null
+@export var prerequisite : SkillData = null # assume need only one prerequisite skill

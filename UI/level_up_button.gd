@@ -3,6 +3,9 @@ extends Button
 
 @onready var skill_tree_ui: CanvasLayer = $"../../../UI/SkillTreeUi"
 @onready var hud: CanvasLayer = $"../.."
+@onready var audio: AudioStreamPlayer2D = $"../../AudioStreamPlayer2D"
+
+var lusound = preload("res://UI/audio/level_up.wav")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -50,6 +53,9 @@ func NewLevelAvailable(num_levels : int) -> void:
 		visible = true
 		disabled = false
 		text = "Level Up"
+		
+		audio.stream = lusound
+		audio.play()
 		
 		if num_levels > 1:
 			text += " +" + str(num_levels)

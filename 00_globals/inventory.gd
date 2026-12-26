@@ -1,3 +1,4 @@
+# inventory.gd
 extends Node
 
 signal inventory_changed
@@ -56,7 +57,7 @@ func _set_stack(kind: Kind, i: int, s: ItemStack) -> void:
 		# check if there is a new armor equipped
 		if equip_layout[i] == ItemData.EquipSlot.TORSO:
 			armor_changed.emit()
-			print("armor changed")
+			#print("armor changed")
 
 func get_player() -> Node:
 	return get_tree().get_first_node_in_group("player")

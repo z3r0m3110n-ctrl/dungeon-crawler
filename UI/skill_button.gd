@@ -2,9 +2,13 @@ class_name SkillButton extends Button
 
 @export var skill: SkillData
 
+@onready var player: Player = $"../../../../Player"
+@onready var skill_tree_ui: SkillTreeUI = $"../.."
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
 	SetButtonStyle()
+	pressed.connect(AddSkill)
 
 func SetButtonStyle() -> void:
 	tooltip_text = "%s\n%s" % [skill.display_name, skill.description]
@@ -16,7 +20,7 @@ func SetButtonStyle() -> void:
 	available_style.border_width_right = 4
 	available_style.border_width_top = 4
 	available_style.border_width_bottom = 4
-	available_style.border_color = Color.WHITE
+	available_style.border_color = Color.SEA_GREEN
 	# set hover style
 	var available_hover_style = StyleBoxFlat.new()
 	available_hover_style.bg_color = Color("#0000")
@@ -24,7 +28,7 @@ func SetButtonStyle() -> void:
 	available_hover_style.border_width_right = 4
 	available_hover_style.border_width_top = 4
 	available_hover_style.border_width_bottom = 4
-	available_hover_style.border_color = Color.SEA_GREEN
+	available_hover_style.border_color = Color.WHITE
 	
 	# Status: Unlocked
 	var unlocked_style = StyleBoxFlat.new()
@@ -62,4 +66,35 @@ func SetButtonStyle() -> void:
 		add_theme_stylebox_override("hover", locked_style)
 		disabled = true
 
+# Skill Functions
+func HasSkill() -> bool:
+	# Return true if skill is unlocked
+	return skill.status == SkillData.SkillStatus.UNLOCKED
+
+func PrerequisiteCheck() ->bool:
+	# Return true if the required prerequisite is met
+	if skill.prerequisite == null or HasSkill():
+		return true
+	else:
+		return false
+		
+func AddSkill() -> void:
+	if skill.status == SkillData.SkillStatus.AVAILABLE and PrerequisiteCheck():
+		# TODO: Message box verify - maybe?
+		call(skill.id)
+		skill.status = SkillData.SkillStatus.UNLOCKED
+		PlayerProgress.owned_skills.append(skill.id)
+		PlayerProgress.level_claimed()
+		skill_tree_ui.refresh()
+		
+
+func RendSkill() -> void:
+	print("Rend skill unlocked")
+	# TODO: Set blood particle effect on enemy?
+	# Increase damage
+	player.SetWeaponBonusDamage(1)
+	
+func reset() -> void:
+	skill.status = SkillData.SkillStatus.LOCKED
+	
 	 

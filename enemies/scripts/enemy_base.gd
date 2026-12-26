@@ -52,7 +52,10 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 	healthbar.visible = true
 	if !died:
 		modulate = Color.WHITE
-		cpu_particles_2d.color = Color.WHITE
+		if PlayerProgress.owned_skills.has("RendSkill"):
+			cpu_particles_2d.color = Color.RED
+		else:
+			cpu_particles_2d.color = Color.WHITE
 		cpu_particles_2d.texture = data.default_particle
 		print("damage effect: ",damageEffect)
 		
@@ -70,12 +73,14 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 				tween = create_tween()
 				tween.tween_property(self, "modulate", Color.ORANGE, 0.2)
 				tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+				cpu_particles_2d.color = Color.WHITE
 				cpu_particles_2d.texture = load("res://Tile Maps/particles/fire.png")
 		elif damageEffect == EffectType.WeaponEnchantmentType.ABSORBLIFE:
 			print("player absorbs health")
 			tween = create_tween()
 			tween.tween_property(self, "modulate", Color.BLUE_VIOLET, 0.2)
 			tween.tween_property(self, "modulate", Color.WHITE, 0.2)
+			cpu_particles_2d.color = Color.WHITE
 			cpu_particles_2d.texture = load("res://Tile Maps/particles/absorb-life.png")
 			cpu_particles_2d.amount = 20
 			player.GetHurt(-damage)
@@ -89,7 +94,7 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 					print(name ,"weakness to freezing")
 					damage += 1 # weakness adds more damage
 					cpu_particles_2d.amount = 50
-
+				cpu_particles_2d.color = Color.WHITE
 				cpu_particles_2d.texture = load("res://Tile Maps/particles/ice.png")
 				tween = create_tween()
 				tween.tween_property(self, "modulate", Color.AQUA, 0.2)
