@@ -34,7 +34,7 @@ func add_xp(amount : int) -> void:
 func xp_to_next_level() -> int:
 	#return (50 * level) # 50 times current level xp needed
 	return roundi((50 * pow((level), 1.3))) # easier to level up at lower levels
-
+	
 
 func level_progress_percent() -> float:
 	return (float(current_xp)/float(xp_to_next_level())) * 100.0

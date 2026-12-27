@@ -15,12 +15,12 @@ var blocking : bool = false
 ## What happens when the player enters this State?
 func Enter() -> void:
 	if player.can_block:
-		print("can block")
+		#print("can block")
 		player.UpdateAnimation("block")
 		await get_tree().create_timer(0.6).timeout
 		player.can_block = false
 		cooldown_timer.start()
-		print("block cooldown timer started")
+		#print("block cooldown timer started")
 	else:
 		print("block cooldown timer left: ", cooldown_timer.time_left)
 		Message.show_bottomUI("Block unavailable! You time need to recover.",2.0)

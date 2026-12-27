@@ -105,6 +105,7 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 			
 		# apply damage to health
 		health -= damage
+		print("Total damage: ", damage)
 		healthbar.value = roundi(100.0*float(health)/float(health_range))
 		print(name ," health: ", health)
 		

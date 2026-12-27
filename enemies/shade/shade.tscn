@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://c6nksswe8k06x" path="res://enemies/audio/hiss.wav" id="6_st52h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i0osc"]
-size = Vector2(50, 92)
+size = Vector2(73, 143)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7q6v"]
 size = Vector2(75, 142)
@@ -241,7 +241,7 @@ vframes = 8
 frame = 113
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609696778]
-position = Vector2(-1, 16)
+position = Vector2(2.5, 8.5)
 shape = SubResource("RectangleShape2D_i0osc")
 
 [node name="HitBox" parent="." unique_id=752617987 instance=ExtResource("2_i0osc")]

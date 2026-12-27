@@ -20,8 +20,8 @@ func _ready() -> void:
 
 func AreaEntered(a : Area2D) -> void:
 	if a is HitBox:
-		print("Weapon damage: ", damage)
 		a.TakeDamage(damage + bonus_damage, damageEffect)
+		#print("Total damage: ", damage + bonus_damage)
 
 func SetDamage(d : int) -> void:
 	damage = d

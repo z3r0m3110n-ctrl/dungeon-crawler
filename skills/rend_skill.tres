@@ -8,4 +8,5 @@ id = "RendSkill"
 display_name = "Rend"
 description = "Extra damage makes the enemy bleed"
 status = 1
+value = 1.0
 metadata/_custom_type_script = "uid://dw03s73li2qy3"

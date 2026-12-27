@@ -12,7 +12,8 @@ class_name SkillTreeUI extends CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS 
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	refresh()
 	hide()
 	close_button.pressed.connect(close)
 	PlayerProgress.levels_pending_changed.connect(SetNumberMessage)
@@ -21,7 +22,8 @@ func _ready() -> void:
 func close() -> void:
 	hide()
 	hud.show()
-	get_tree().paused = false
+	get_tree().paused = false	
+			
 
 func SetNumberMessage(num_levels : int) -> void:
 	# set message
@@ -36,5 +38,6 @@ func refresh() -> void:
 	# refresh all of the buttons
 	for child in panel.get_children():
 		if child is SkillButton:
+			child.UpdateStatus()
 			child.SetButtonStyle()
 	SetNumberMessage(PlayerProgress.levels_pending)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://br7jwh86xird3"]
+
+[ext_resource type="Resource" uid="uid://bmnqu4jxyocca" path="res://skills/rend_skill.tres" id="1_048xu"]
+[ext_resource type="Script" uid="uid://dw03s73li2qy3" path="res://skills/skill_data.gd" id="1_vcnne"]
+
+[resource]
+script = ExtResource("1_vcnne")
+id = "CleaveSkill"
+display_name = "Cleave"
+description = "Attacks enemies in a wide arc"
+prerequisite = ExtResource("1_048xu")
+value = 1.5
+metadata/_custom_type_script = "uid://dw03s73li2qy3"

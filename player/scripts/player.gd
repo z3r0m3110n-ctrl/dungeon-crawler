@@ -30,6 +30,8 @@ var limit_bottom : int = 0
 @onready var particles: CPUParticles2D = $CPUParticles2D
 @onready var hurt_box: HurtBox = $Interactions/HurtBox
 @onready var cooldown_timer: Timer = $CooldownTimer
+@onready var hurt_box_shape: CollisionShape2D = $Interactions/HurtBox/CollisionShape2D
+
 
 signal DirectionChanged(new_direction : Vector2)
 signal HealthChanged(health_pct : int)
@@ -186,3 +188,7 @@ func LevelUp(_new_level : int) -> void:
 	health = max_health
 	#print("player level up called")
 	HealthChanged.emit(HealthPercentage())
+
+func SetHurtBoxArea(multiplier : float) -> void:
+	# scales the hurt box circular area
+	hurt_box_shape.apply_scale((Vector2(multiplier, multiplier)))
