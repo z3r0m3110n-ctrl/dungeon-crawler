@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cucsvcll2ipw4" path="res://player/player.tscn" id="1_rupst"]
 [ext_resource type="PackedScene" uid="uid://cvv6ld2e1yqpi" path="res://props/barrels/barrel.tscn" id="4_is3ju"]
 [ext_resource type="Script" uid="uid://b5j25whqnypnh" path="res://player/scripts/health_bar.gd" id="6_4bqqs"]
+[ext_resource type="PackedScene" uid="uid://c7aaqledmgk6q" path="res://props/weapons/Axes/Broadaxe.tscn" id="6_jufm4"]
 [ext_resource type="FontFile" uid="uid://b5sreudmht8ri" path="res://fonts/GrimoireOfDeath-Regular.ttf" id="6_v7dth"]
 [ext_resource type="Texture2D" uid="uid://dj63pxyho0aju" path="res://props/sprites/blood-drop.png" id="7_ynsuh"]
 [ext_resource type="Texture2D" uid="uid://cmsk7pxpdrgsh" path="res://Tile Maps/Sprites/grassTileset.png" id="8_pi42a"]
@@ -16,12 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://cd53dgcrgpcqy" path="res://UI/InventoryUI.tscn" id="14_f7pug"]
 [ext_resource type="PackedScene" uid="uid://cj0130q31167o" path="res://props/armor/Brigandine.tscn" id="15_2yo0f"]
 [ext_resource type="PackedScene" uid="uid://q5fsl8ims4f7" path="res://props/HealthPotion/HealthPotion.tscn" id="16_dk0co"]
-[ext_resource type="PackedScene" uid="uid://bt3f1ugqownfv" path="res://props/armor/Chainmail.tscn" id="16_lraom"]
-[ext_resource type="PackedScene" uid="uid://cbn7nyty1svml" path="res://props/weapons/swords/Flamberge.tscn" id="17_pactg"]
 [ext_resource type="Script" uid="uid://c4j6uotyjtogk" path="res://player/scripts/xp_bar.gd" id="18_u2qr3"]
 [ext_resource type="Script" uid="uid://dggxrg26q8b8h" path="res://UI/level_up_button.gd" id="18_vnugj"]
-[ext_resource type="PackedScene" uid="uid://b038tuacktu74" path="res://props/weapons/swords/Scimitar.tscn" id="18_ycdrs"]
-[ext_resource type="PackedScene" uid="uid://b02ygbenfv6wx" path="res://props/weapons/blunt/Mace.tscn" id="19_5m40n"]
 [ext_resource type="PackedScene" uid="uid://dsvh5ii4i0r1y" path="res://enemies/shade/shade.tscn" id="20_2g8h0"]
 [ext_resource type="PackedScene" uid="uid://bl38klpupt0b2" path="res://enemies/orc/orc.tscn" id="20_g64nf"]
 
@@ -12057,6 +12054,21 @@ position = Vector2(910, 292)
 [node name="Barrel8" parent="WorldItems" unique_id=554709891 instance=ExtResource("4_is3ju")]
 position = Vector2(3391.038, 206.97087)
 
+[node name="Barrel9" parent="WorldItems" unique_id=663036594 instance=ExtResource("4_is3ju")]
+position = Vector2(3245.1008, 2251.1646)
+
+[node name="Barrel10" parent="WorldItems" unique_id=562634486 instance=ExtResource("4_is3ju")]
+position = Vector2(-439.60962, 1604.1919)
+
+[node name="Barrel11" parent="WorldItems" unique_id=1305114250 instance=ExtResource("4_is3ju")]
+position = Vector2(3144.0115, 214.2121)
+
+[node name="Barrel12" parent="WorldItems" unique_id=266223676 instance=ExtResource("4_is3ju")]
+position = Vector2(3245.1008, 163.66736)
+
+[node name="Barrel13" parent="WorldItems" unique_id=1371839298 instance=ExtResource("4_is3ju")]
+position = Vector2(3123.7932, 2256.219)
+
 [node name="Barrel7" parent="WorldItems" unique_id=1073420839 instance=ExtResource("4_is3ju")]
 position = Vector2(3156, 1003)
 
@@ -12078,32 +12090,11 @@ position = Vector2(1366, 145)
 [node name="HealthPotion" parent="WorldItems" unique_id=1961274376 instance=ExtResource("16_dk0co")]
 position = Vector2(1270.0183, 2149.6133)
 
-[node name="Flamberge" parent="WorldItems" unique_id=2004307384 instance=ExtResource("17_pactg")]
-position = Vector2(343.45456, 449.45453)
-
-[node name="Flamberge2" parent="WorldItems" unique_id=1812509838 instance=ExtResource("17_pactg")]
-position = Vector2(2248.8982, 310.74817)
-
-[node name="Scimitar" parent="WorldItems" unique_id=1897079586 instance=ExtResource("18_ycdrs")]
-position = Vector2(682.27734, 352.24805)
-
-[node name="Scimitar2" parent="WorldItems" unique_id=1628959865 instance=ExtResource("18_ycdrs")]
-position = Vector2(2155.3416, 680.6754)
-
-[node name="Mace" parent="WorldItems" unique_id=1893875521 instance=ExtResource("19_5m40n")]
-position = Vector2(2857.9133, 1600.5892)
-
 [node name="Brigandine" parent="WorldItems" unique_id=311446180 instance=ExtResource("15_2yo0f")]
-position = Vector2(1625.541, 1091.0065)
+position = Vector2(3467.4973, 1255.4333)
 
-[node name="Brigandine2" parent="WorldItems" unique_id=1954315363 instance=ExtResource("15_2yo0f")]
-position = Vector2(2347.3025, 2112.165)
-
-[node name="Chainmail" parent="WorldItems" unique_id=1572022083 instance=ExtResource("16_lraom")]
-position = Vector2(366.2918, 920.1991)
-
-[node name="Chainmail2" parent="WorldItems" unique_id=1114641665 instance=ExtResource("16_lraom")]
-position = Vector2(3558.2532, 1402.7191)
+[node name="Broadaxe" parent="WorldItems" unique_id=1954315363 instance=ExtResource("6_jufm4")]
+position = Vector2(2294.8599, 1619.3555)
 
 [node name="Orc" parent="WorldItems" unique_id=130842109 instance=ExtResource("20_g64nf")]
 position = Vector2(708.7517, 1141.6434)
@@ -12115,7 +12106,7 @@ position = Vector2(3757.6096, 2257.671)
 position = Vector2(3695.9446, 257.11078)
 
 [node name="Shade2" parent="WorldItems" unique_id=1450320499 instance=ExtResource("20_2g8h0")]
-position = Vector2(3645.0115, 605.08875)
+position = Vector2(1748.9768, 1922.6238)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=507913243]
 

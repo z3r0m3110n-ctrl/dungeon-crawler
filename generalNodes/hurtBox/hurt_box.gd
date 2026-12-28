@@ -29,6 +29,9 @@ func SetDamage(d : int) -> void:
 
 func SetBonusDamage(d : int) -> void:
 	bonus_damage = d
+	
+func IncreaseBonusDamage(d : int) -> void:
+	bonus_damage += d
 
 func SetDamageEffect(enchant : EffectType.WeaponEnchantmentType) -> void:
 	damageEffect = enchant

@@ -1,9 +1,11 @@
 class_name SkillButton extends Button
 
 @export var skill: SkillData
+var power_sound = preload("res://props/audio/heart_collect.wav")
 
 @onready var player: Player = $"../../../../Player"
 @onready var skill_tree_ui: SkillTreeUI = $"../.."
+@onready var audio: AudioStreamPlayer2D = $"../../AudioStreamPlayer2D"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:	
@@ -12,7 +14,7 @@ func _ready() -> void:
 
 func SetButtonStyle() -> void:
 	tooltip_text = "%s\n%s" % [skill.display_name, skill.description]
-	#print("skill: ", skill.display_name, ", status: ", skill.status)
+	#print("SET BUTTON STYLE: ", skill.display_name, ", status: ", skill.status, ", disabled: ", disabled)
 	
 	# Status: Available
 	var available_style = StyleBoxFlat.new()
@@ -54,10 +56,12 @@ func SetButtonStyle() -> void:
 		add_theme_stylebox_override("normal", available_style)
 		add_theme_stylebox_override("hover", available_hover_style)
 		tooltip_text  += "\n(Available)"
+		disabled = false
 	elif skill.status == SkillData.SkillStatus.UNLOCKED:
 		add_theme_stylebox_override("normal", unlocked_style)
 		add_theme_stylebox_override("hover", unlocked_style)
 		tooltip_text  += "\n(Unlocked)"
+		disabled = false
 	elif skill.status == SkillData.SkillStatus.LOCKED:
 		add_theme_stylebox_override("normal", locked_style)
 		add_theme_stylebox_override("hover", locked_style)
@@ -81,21 +85,51 @@ func PrerequisiteCheck() ->bool:
 		return false
 		
 func AddSkill() -> void:
-	if skill.status == SkillData.SkillStatus.AVAILABLE and PrerequisiteCheck():
+	if skill.status == SkillData.SkillStatus.UNLOCKED:
+		# Let the player know they don't have enough skill points
+		var dialog = AcceptDialog.new()
+		dialog.title = "Already unlocked"
+		dialog.dialog_text = "You own the " + skill.display_name + " skill"
+		add_child(dialog)
+		dialog.popup_centered()
+		return
+		
+	if PlayerProgress.levels_pending < 1:
+		# Let the player know they don't have enough skill points
+		var dialog = AcceptDialog.new()
+		dialog.title = "Not enough points"
+		dialog.dialog_text = "You need to level up before you can select another skill"
+
+		add_child(dialog)
+		dialog.popup_centered()
+		return
+		
+	if skill.status == SkillData.SkillStatus.AVAILABLE and PrerequisiteCheck() and PlayerProgress.levels_pending >= 1:
 		# TODO: Message box verify - maybe?
+		
+		# add the skill
 		call(skill.id)
 		skill.status = SkillData.SkillStatus.UNLOCKED
 		PlayerProgress.owned_skills.append(skill.id)
 		PlayerProgress.level_claimed()
 		skill_tree_ui.refresh()
 		
+		# play sound
+		audio.stream = power_sound
+		audio.play() 
+		#await audio.finished
+		#queue_free()
+	#print("ADD SKILL skill: ", skill.display_name, ", status: ", skill.status, ", disabled: ", disabled)
+	
+		
 func UpdateStatus() -> void:
 	if PlayerProgress.level == 1:
 		skill.status = SkillData.SkillStatus.LOCKED
-		
+	
 	if skill.status == SkillData.SkillStatus.LOCKED and PrerequisiteCheck():
 		skill.status = SkillData.SkillStatus.AVAILABLE
 		disabled = false
+	#print("UPDATE STATUS skill: ", skill.display_name, ", status: ", skill.status, ", disabled: ", disabled)
 	
 
 func RendSkill() -> void:
@@ -110,5 +144,5 @@ func CleaveSkill() -> void:
 	
 func reset() -> void:
 	skill.status = SkillData.SkillStatus.LOCKED
-	
+
 	 

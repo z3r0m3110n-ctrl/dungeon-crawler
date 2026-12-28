@@ -36,7 +36,7 @@ func _on_body_entered(body : CharacterBody2D):
 			if power_up_type == PowerUpType.HEALTH:
 				body.GetHurt(power_up_amount)
 			elif power_up_type == PowerUpType.DAMAGE:
-				body.SetWeaponBonusDamage(power_up_amount)
+				body.IncreaseWeaponBonusDamage(power_up_amount)
 				
 			# play the power up sound
 			audio.stream = power_sound

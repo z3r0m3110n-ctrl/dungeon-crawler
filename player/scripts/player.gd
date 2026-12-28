@@ -157,6 +157,9 @@ func GetHurt(damage : int, damage_effect : Array[EffectType.WeaponEnchantmentTyp
 func SetWeaponBonusDamage(damage : int) -> void:
 	hurt_box.SetBonusDamage(damage)
 	
+func IncreaseWeaponBonusDamage(damage : int) -> void:
+	hurt_box.IncreaseBonusDamage(damage)
+	
 func UpdateLimits(bounds : Array[Vector2]) -> void:
 	if bounds == []:
 		return # there are no bounds

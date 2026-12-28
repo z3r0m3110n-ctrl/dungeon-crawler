@@ -1,6 +1,8 @@
 # barrel.gd
 class_name Barrel extends Node2D
 
+var rng = RandomNumberGenerator.new()
+
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var sprite: Sprite2D = $Barrel
 @onready var static_body: StaticBody2D = $StaticBody2D
@@ -30,8 +32,11 @@ func TakeDamage(_damage : int, _damage_effect : EffectType.WeaponEnchantmentType
 			"res://props/HealthPotion/HealthPotion.tscn",
 			"res://props/dagger/dagger.tscn"
 		]
+		var weights = PackedFloat32Array([80.0, 20.0])
 		
-		var powerup = load(powerup_scene[randi_range(0, powerup_scene.size() - 1)]).instantiate()
+		#var powerup = load(powerup_scene[randi_range(0, powerup_scene.size() - 1)]).instantiate(
+		var powerup = load(powerup_scene[rng.rand_weighted(weights)]).instantiate()
+
 		# Add the power up to the level
 		get_parent().add_child(powerup)
 		powerup.global_position = global_position
