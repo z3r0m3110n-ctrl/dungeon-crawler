@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c51qifik1klcc"]
+
+[ext_resource type="Script" uid="uid://ceknx5a0l5miv" path="res://levels/level_data.gd" id="1_7kvya"]
+[ext_resource type="PackedScene" uid="uid://4hfyhuauvb0w" path="res://playground.tscn" id="1_blsd4"]
+
+[resource]
+script = ExtResource("1_7kvya")
+scene = ExtResource("1_blsd4")
+metadata/_custom_type_script = "uid://ceknx5a0l5miv"

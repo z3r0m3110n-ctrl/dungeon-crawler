@@ -1,20 +1,32 @@
-class_name Playground extends Node2D
+# main.gd
+extends Node2D
+
+@export var levels : Array[LevelData]
 
 @onready var game_over_screen: Node2D = $UI/GameOver
 @onready var player: Player = $Player
 @onready var hud: CanvasLayer = $HUD
-@onready var world_items: Node2D = $WorldItems
 
+var current_level: Node2D
+var level_number : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	game_over_screen.hide()
 	hud.show()
+	
 	# Set the player starting position
 	#player.global_position = Vector2(randi_range(0,700),randi_range(000,500))#Vector2(500, 300)
 	player.HealthChanged.connect(GameOver)
 	Inventory.item_dropped.connect(DropItem)
-	
+	LoadLevel(0)
+
+func LoadLevel(l : int) -> void:
+	#TODO: get level to load once new levels exist
+	current_level = levels[l].scene.instantiate()
+	$CurrentLevel.add_child(current_level)
+	level_number = l
+	player.global_position = current_level.get_node("PlayerSpawn").global_position
 
 func GameOver(_health_pct : int) -> void:
 	if player.state_machine.current_state.name == "Die": # an inglorious defeat
@@ -24,7 +36,6 @@ func GameOver(_health_pct : int) -> void:
 		hud.hide()
 		get_tree().paused = true
 		
-# Puts a dropped item back into the environment
 func DropItem(item: ItemData, _quantity: int) -> void:
 	print("trying to drop ", item.display_name, " back into the world!")
 	#print("scene path: ", item.scene)
@@ -37,8 +48,8 @@ func DropItem(item: ItemData, _quantity: int) -> void:
 		var object = object_scene.instantiate()
 	
 		# Drop it close to the player
-		var drop_distance = 100 #20
-		var margin = 75 # add a margin to the boundary
+		var drop_distance = 100
+		var margin = 100 # add a margin to the boundary
 		
 		object.global_position = player.global_position + Vector2(drop_distance, 0)
 		# drop it depending on where the player is standing
@@ -48,4 +59,4 @@ func DropItem(item: ItemData, _quantity: int) -> void:
 		object.global_position.x = clamp(object.global_position.x, player.limit_left + margin, player.limit_right - margin)
 		object.global_position.y = clamp(object.global_position.y, player.limit_top + margin, player.limit_bottom - margin)
 		#print(object.global_position)
-		world_items.add_child(object)
+		current_level.get_node("WorldItems").add_child(object)

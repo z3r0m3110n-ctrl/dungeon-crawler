@@ -57,7 +57,11 @@ func NewLevelAvailable(num_levels : int) -> void:
 		audio.stream = lusound
 		audio.play()
 		
-		if num_levels > 1:
+		if PlayerProgress.level == 1:
+			# Show bottom message for the first time
+			Message.show_bottomUI("You levelled up! Click the button in the top right corner to claim a new skill",3.5)
+		
+		if num_levels > 1: # more than one level to claim
 			text += " +" + str(num_levels)
 	else:
 		visible = false

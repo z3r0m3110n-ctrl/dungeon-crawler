@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="dungeon-crawler"
-run/main_scene="uid://4hfyhuauvb0w"
+run/main_scene="uid://dykg6h1wqveag"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://16rno4ndff8j"
 

@@ -21,7 +21,7 @@ var limit_bottom : int = 0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 @onready var hit_box: HitBox = $HitBox
-@onready var tilemap: LevelTileMap = $"../../Environment/Grass"
+#@onready var tilemap: LevelTileMap = $"../../Environment/Grass"
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var healthbar: ProgressBar = $Healthbar
 
@@ -45,7 +45,7 @@ func _ready() -> void:
 	
 	# get the level map limits
 	LevelManager.TileMapBoundsChanged.connect(UpdateLimits)
-	
+	UpdateLimits(LevelManager.current_tilemap_bounds)
 
 func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = EffectType.WeaponEnchantmentType.NONE) -> void:
 	var tween : Tween
@@ -161,7 +161,8 @@ func DropLoot() -> void:
 	
 		# Add the loot up to the level
 		#get_tree().current_scene.add_child(loot_scene)
-		get_tree().current_scene.add_child.call_deferred(loot_scene)
+		#get_tree().current_scene.add_child.call_deferred(loot_scene)
+		get_parent().add_child.call_deferred(loot_scene)
 		loot_scene.global_position = global_position
 
 func DeathAnim() -> void:
