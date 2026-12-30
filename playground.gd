@@ -11,7 +11,7 @@ func _ready() -> void:
 	game_over_screen.hide()
 	hud.show()
 	# Set the player starting position
-	player.global_position = Vector2(randi_range(0,700),randi_range(000,500))#Vector2(500, 300)
+	#player.global_position = Vector2(randi_range(0,700),randi_range(000,500))#Vector2(500, 300)
 	player.HealthChanged.connect(GameOver)
 	Inventory.item_dropped.connect(DropItem)
 	

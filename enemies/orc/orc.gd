@@ -5,7 +5,8 @@ class_name Orc extends EnemyBase
 enum OrcState  {
 	IDLE, 
 	CHASING,
-	ATTACKING
+	ATTACKING,
+	DEATH
 } 
 
 enum Facing {
@@ -53,7 +54,12 @@ func _physics_process(_delta):
 	else:
 		var distance_to_player = global_position.distance_to(player.get_node("Sprite2D").global_position)
 		#print("Distance: ", distance_to_player)
-	
+		
+		if died:
+			current_state = OrcState.DEATH
+			return
+		
+		
 		if current_state == OrcState.IDLE: 
 			if distance_to_player < monster_sight: 
 				current_state = OrcState.CHASING
@@ -68,7 +74,7 @@ func _physics_process(_delta):
 	move_and_slide()
 		
 	# Keep the orc on the grass tileset
-	var margin = 50 # add a margin to the boundary
+	var margin = 70 # add a margin to the boundary
 	global_position.x = clamp(global_position.x, limit_left + margin, limit_right - margin)
 	global_position.y = clamp(global_position.y, limit_top + margin, limit_bottom - margin)
 
@@ -159,3 +165,11 @@ func update_animation():
 	elif current_facing == Facing.UP_LEFT:
 		animation_player.play(animation_state + "_up_left")
 		velocity = speed * Vector2(-1, -1).normalized()		
+
+func DeathAnim() -> void:
+	# Custom death animation for the orc
+	#print("Orc death animation")
+	speed = SPEED_IDLE
+	animation_state = "death"
+	update_animation()
+	await animation_player.animation_finished

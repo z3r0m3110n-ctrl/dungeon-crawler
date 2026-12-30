@@ -133,9 +133,7 @@ func TakeDamage(damage : int, damageEffect : EffectType.WeaponEnchantmentType = 
 			died = true
 			if tween and tween.is_running():
 				tween.kill()
-			tween = create_tween()
-			tween.tween_property(self, "modulate:a", 0.0, 1.0) #fade out
-			await tween.finished
+			await DeathAnim() # show death animation
 			PlayerProgress.add_xp(data.xp_reward)
 			DropLoot()
 			queue_free() # the enemy is gone
@@ -161,9 +159,14 @@ func DropLoot() -> void:
 	if loot_item:
 		var loot_scene = load(loot_item.scene).instantiate()
 	
-		# Add the power up to the level
-		get_tree().current_scene.add_child(loot_scene)
+		# Add the loot up to the level
+		#get_tree().current_scene.add_child(loot_scene)
+		get_tree().current_scene.add_child.call_deferred(loot_scene)
 		loot_scene.global_position = global_position
 
-
+func DeathAnim() -> void:
+	print("Default death animation")
+	var tween = create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 1.0) #fade out
+	await tween.finished
 	
