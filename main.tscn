@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cucsvcll2ipw4" path="res://player/player.tscn" id="2_d13ii"]
 [ext_resource type="Script" uid="uid://ceknx5a0l5miv" path="res://levels/level_data.gd" id="2_w48qg"]
 [ext_resource type="Resource" uid="uid://c51qifik1klcc" path="res://levels/field.tres" id="3_vivmo"]
+[ext_resource type="Resource" uid="uid://clvr8dk7yvmuu" path="res://levels/dungeon01.tres" id="4_vivmo"]
 [ext_resource type="PackedScene" uid="uid://cd53dgcrgpcqy" path="res://UI/InventoryUI.tscn" id="9_kq58d"]
 [ext_resource type="PackedScene" uid="uid://cxpad68w24td5" path="res://UI/SkillTreeUI.tscn" id="10_seu75"]
 [ext_resource type="PackedScene" uid="uid://dccjatunu6f8e" path="res://UI/GameOver.tscn" id="11_htxhm"]
@@ -20,7 +21,7 @@
 [node name="Main" type="Node2D" unique_id=1537340738]
 y_sort_enabled = true
 script = ExtResource("1_dg77c")
-levels = Array[ExtResource("2_w48qg")]([ExtResource("3_vivmo")])
+levels = Array[ExtResource("2_w48qg")]([ExtResource("3_vivmo"), ExtResource("4_vivmo")])
 
 [node name="CurrentLevel" type="Node2D" parent="." unique_id=554663892]
 y_sort_enabled = true

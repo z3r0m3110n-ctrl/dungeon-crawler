@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://cmsk7pxpdrgsh" path="res://Tile Maps/Sprites/grassTileset.png" id="8_pi42a"]
 [ext_resource type="Script" uid="uid://chs8mdjfmtr1a" path="res://Tile Maps/levelTileMap.gd" id="9_h1jm5"]
 [ext_resource type="Texture2D" uid="uid://dsa1rhav8jx4j" path="res://Tile Maps/Sprites/forest.png" id="10_pio1y"]
+[ext_resource type="Script" uid="uid://ufsdwry3b5tl" path="res://levels/level_exit.gd" id="11_pio1y"]
 [ext_resource type="PackedScene" uid="uid://cj0130q31167o" path="res://props/armor/Brigandine.tscn" id="15_2yo0f"]
 [ext_resource type="PackedScene" uid="uid://q5fsl8ims4f7" path="res://props/HealthPotion/HealthPotion.tscn" id="16_dk0co"]
 [ext_resource type="PackedScene" uid="uid://dsvh5ii4i0r1y" path="res://enemies/shade/shade.tscn" id="20_2g8h0"]
-[ext_resource type="PackedScene" uid="uid://bl38klpupt0b2" path="res://enemies/orc/orc.tscn" id="20_g64nf"]
 [ext_resource type="Texture2D" uid="uid://ci1hl8uolx5qb" path="res://Tile Maps/Sprites/dungeon_castle.png" id="22_ymgag"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pi42a"]
@@ -24563,6 +24563,10 @@ physics_layer_0/collision_layer = 16
 physics_layer_0/collision_mask = 257
 sources/0 = SubResource("TileSetAtlasSource_u2qr3")
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ef5j6"]
+radius = 46.260986
+height = 150.0
+
 [node name="Playground" type="Node2D" unique_id=1537340738]
 y_sort_enabled = true
 
@@ -24620,20 +24624,14 @@ position = Vector2(3467.4973, 1255.4333)
 [node name="Broadaxe" parent="WorldItems" unique_id=1954315363 instance=ExtResource("6_jufm4")]
 position = Vector2(2294.8599, 1619.3555)
 
-[node name="Orc" parent="WorldItems" unique_id=130842109 instance=ExtResource("20_g64nf")]
-position = Vector2(708.7517, 1141.6434)
-
-[node name="Orc2" parent="WorldItems" unique_id=1663971825 instance=ExtResource("20_g64nf")]
-position = Vector2(3757.6096, 2257.671)
-
-[node name="Orc3" parent="WorldItems" unique_id=200591419 instance=ExtResource("20_g64nf")]
-position = Vector2(1561.9614, 1897.3513)
-
 [node name="Shade" parent="WorldItems" unique_id=133446120 instance=ExtResource("20_2g8h0")]
 position = Vector2(3695.9446, 257.11078)
 
 [node name="Shade2" parent="WorldItems" unique_id=1450320499 instance=ExtResource("20_2g8h0")]
 position = Vector2(1799.5217, 628.6789)
+
+[node name="Shade3" parent="WorldItems" unique_id=1663971825 instance=ExtResource("20_2g8h0")]
+position = Vector2(1262.7988, 1853.449)
 
 [node name="Environment" type="Node2D" parent="." unique_id=2069779382]
 
@@ -24650,3 +24648,11 @@ tile_set = SubResource("TileSet_d7q6v")
 [node name="Door" type="TileMapLayer" parent="Environment" unique_id=1683474230]
 tile_map_data = PackedByteArray("AAD/ACkAAAAWAB0AAAD/ACoAAAAWAB4AAAD/AC0AAAAWACEAAAD/AC4AAAAWACIAAADWAC8AAABYADsAAADdAC8AAABfADsAAADrAB4AAAATADUAAADrAB8AAAATADYAAADsACMAAAAUADoAAAD1ACgAAAAMABwAAAD1ACkAAAAMAB0AAAD1ACoAAAAMAB4AAAD1ACsAAAAMAB8AAAD1ACwAAAAMACAAAAD1AC0AAAAMACEAAAD2ACYAAAANABoAAAD2ACcAAAANABsAAAD2ACgAAAANABwAAAD2ACkAAAANAB0AAAD2ACoAAAANAB4AAAD2ACsAAAANAB8AAAD2ACwAAAANACAAAAD2AC0AAAANACEAAAD3ACYAAAAOABoAAAD3ACcAAAAOABsAAAD3ACgAAAAOABwAAAD3ACkAAAAOAB0AAAD3ACoAAAAOAB4AAAD3ACsAAAAOAB8AAAD3ACwAAAAOACAAAAD3AC0AAAAOACEAAAD1AC4AAAAMACIAAAD2AC4AAAANACIAAAD3AC4AAAAOACIAAAD4ACUAAAAPABkAAAD4ACYAAAAPABoAAAD4ACcAAAAPABsAAAD4ACgAAAAPABwAAAD4ACkAAAAPAB0AAAD4ACoAAAAPAB4AAAD4ACsAAAAPAB8AAAD4ACwAAAAPACAAAAD4AC0AAAAPACEAAAD4AC4AAAAPACIAAAD5ACUAAAAQABkAAAD5ACYAAAAQABoAAAD5ACcAAAAQABsAAAD5ACgAAAAQABwAAAD5ACkAAAAQAB0AAAD5ACoAAAAQAB4AAAD5ACsAAAAQAB8AAAD5ACwAAAAQACAAAAD5AC0AAAAQACEAAAD5AC4AAAAQACIAAAD6ACUAAAARABkAAAD6ACYAAAARABoAAAD6ACcAAAARABsAAAD6ACgAAAARABwAAAD6ACkAAAARAB0AAAD6ACoAAAARAB4AAAD6ACsAAAARAB8AAAD6ACwAAAARACAAAAD6AC0AAAARACEAAAD6AC4AAAARACIAAAD7ACUAAAASABkAAAD7ACYAAAASABoAAAD7ACcAAAASABsAAAD7ACgAAAASABwAAAD7ACkAAAASAB0AAAD7ACoAAAASAB4AAAD7ACsAAAASAB8AAAD7ACwAAAASACAAAAD7AC0AAAASACEAAAD7AC4AAAASACIAAAD8ACUAAAATABkAAAD8ACYAAAATABoAAAD8ACcAAAATABsAAAD8ACgAAAATABwAAAD8ACkAAAATAB0AAAD8ACoAAAATAB4AAAD8ACsAAAATAB8AAAD8ACwAAAATACAAAAD8AC0AAAATACEAAAD8AC4AAAATACIAAAD9ACYAAAAUABoAAAD9ACcAAAAUABsAAAD9ACgAAAAUABwAAAD9ACkAAAAUAB0AAAD9ACoAAAAUAB4AAAD9ACsAAAAUAB8AAAD9ACwAAAAUACAAAAD9AC0AAAAUACEAAAD9AC4AAAAUACIAAAD+ACcAAAAVABsAAAD+ACgAAAAVABwAAAD+ACkAAAAVAB0AAAD+ACoAAAAVAB4AAAD+ACsAAAAVAB8AAAD+ACwAAAAVACAAAAD+AC0AAAAVACEAAAD+AC4AAAAVACIAAAA=")
 tile_set = SubResource("TileSet_oks7h")
+
+[node name="Door" type="Area2D" parent="." unique_id=60081627]
+position = Vector2(3973.739, 796.0018)
+script = ExtResource("11_pio1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1067265784]
+position = Vector2(34.260986, -96.00177)
+shape = SubResource("CapsuleShape2D_ef5j6")

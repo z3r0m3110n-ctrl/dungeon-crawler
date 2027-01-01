@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://clvr8dk7yvmuu"]
+
+[ext_resource type="PackedScene" uid="uid://c1874cicwyqy3" path="res://dungeon01.tscn" id="1_o7bx6"]
+[ext_resource type="Script" uid="uid://ceknx5a0l5miv" path="res://levels/level_data.gd" id="2_lsmpw"]
+
+[resource]
+script = ExtResource("2_lsmpw")
+scene = ExtResource("1_o7bx6")
+metadata/_custom_type_script = "uid://ceknx5a0l5miv"

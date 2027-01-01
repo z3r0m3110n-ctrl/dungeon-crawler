@@ -22,11 +22,18 @@ func _ready() -> void:
 	LoadLevel(0)
 
 func LoadLevel(l : int) -> void:
-	#TODO: get level to load once new levels exist
+	# before loading new level, destroy the current one
+	if current_level:
+		current_level.queue_free()
+		
 	current_level = levels[l].scene.instantiate()
 	$CurrentLevel.add_child(current_level)
 	level_number = l
 	player.global_position = current_level.get_node("PlayerSpawn").global_position
+	
+func NextLevel() -> void:
+	if level_number + 1 < levels.size():
+		LoadLevel.call_deferred(level_number + 1)
 
 func GameOver(_health_pct : int) -> void:
 	if player.state_machine.current_state.name == "Die": # an inglorious defeat
